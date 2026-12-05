@@ -47,9 +47,10 @@ def test_fillet_closes():
 
 
 def test_tayda_lines():
-    lines = faceplate.tayda_lines([(202.5, 62.75)], [-38.0, 0.0, 38.0])
+    lines = faceplate.tayda_lines([(202.5, 62.75)], [-38.0, 38.0], [-38.0, 0.0, 38.0])
     assert lines[0] == 'A\t8.2\t-38.0\t-55.0'                          # Tayda's own format keeps one decimal
-    assert 'A\t12.4\t45.0\t0.0' in lines and 'A\t5.2\t27.4\t38.0' in lines
+    assert 'A\t12.4\t45.0\t0.0' not in lines and 'A\t5.2\t27.4\t0.0' in lines
+    assert 'A\t12.4\t45.0\t38.0' in lines and 'A\t5.2\t27.4\t38.0' in lines
     assert lines[-1].startswith('C\t0\t')                               # side C copied last
 
 
@@ -204,7 +205,7 @@ def test_builder_refuses_locked(tmp_path):
 
 
 def test_builder_two_switch(tmp_path):
-    board = _variant(tmp_path, lambda ref, b: None if ref == "D110" else b)       # drop the centre LED
+    board = _variant(tmp_path, lambda ref, b: None if ref in ("D110", "J106") else b)   # drop the centre LED + switch
     out = tmp_path / "face-Two"
     run = _build(board, out)
     assert run.returncode == 0, run.stdout + run.stderr
@@ -216,14 +217,123 @@ def test_builder_two_switch(tmp_path):
     assert [m for m in msgs if "trefoil" in m] == []
 
 
-def test_builder_rejects_row3_pot(tmp_path):
+def test_builder_row3_label_over_led(tmp_path):
+    # a row-3 pot builds, but its label under the knob would print across the footswitch LED below it
     board = _variant(tmp_path, lambda ref, b: b.replace("(at 114.75 104.145106)", "(at 114.75 129.75)")
                      if ref == "RV202" else b)
     run = _build(board, tmp_path / "face-Row3")
-    assert run.returncode != 0 and "row" in (run.stdout + run.stderr).lower()
+    out = run.stdout + run.stderr
+    assert run.returncode != 0 and "LED window" in out and "--no-label RV202" in out
+    assert not (tmp_path / "face-Row3" / "face-Row3-tayda-drill.txt").exists()
+
+
+def test_builder_rejects_off_row_pot(tmp_path):
+    board = _variant(tmp_path, lambda ref, b: b.replace("(at 114.75 104.145106)", "(at 114.75 136)")
+                     if ref == "RV202" else b)
+    run = _build(board, tmp_path / "face-OffRow")
+    assert run.returncode != 0 and "row 1, 2 or 3" in run.stdout + run.stderr
 
 
 def test_builder_rejects_unknown_panel_part(tmp_path):
     board = _variant(tmp_path, lambda ref, b: b.replace("16MM_B.MOUNT", "16MM_DUALGANG", 1) if ref == "RV202" else b)
     run = _build(board, tmp_path / "face-Unknown")
     assert run.returncode != 0 and "unsupported" in (run.stdout + run.stderr).lower()
+
+
+# --- Row 3, quarter-turned pots and a bi-colour LED: fx-IVP (bead kicad-fhtw) --------------------------------------
+IVP = Path.home() / "Documents/repos/fx-IVP/fx-IVP.kicad_pcb"
+IVP_ARGS = ["--title", "IVP PREAMP", "--supply", "9-18 VDC",
+            "--label", "RV4=HIGH", "--label", "RV5=HI-MID", "--label", "RV6=LO-MID", "--label", "RV7=LOW",
+            "--no-label", "RV8,RV9,RV10,RV11", "--row-name", "2=LEVEL", "--row-name", "3=FREQ"]
+
+
+@pytest.fixture(scope="module")
+def ivp(tmp_path_factory):
+    if not IVP.exists():
+        pytest.skip("fx-IVP board not on this machine")
+    out = tmp_path_factory.mktemp("ivp") / "face-IVP"
+    report = out.parent / "report.json"
+    run = subprocess.run([KICAD_PYTHON, str(HERE / "face_1590xx.py"), str(IVP), str(out), "face-IVP", *IVP_ARGS,
+                          "--report", str(report)], capture_output=True, text=True)
+    text = (out / "face-IVP.kicad_pcb").read_text() if (out / "face-IVP.kicad_pcb").exists() else ""
+    rep = json.loads(report.read_text()) if report.exists() else {}
+    return {"out": out, "run": run, "text": text, "report": rep}
+
+
+def test_rotated_pot_shafts():
+    if not IVP.exists():
+        pytest.skip("fx-IVP board not on this machine")
+    from check_face1590xx import board_pots
+    pots = {r: (x, y) for r, _c, x, y in board_pots(IVP.read_text())}
+    assert len(pots) == 14
+    assert pots["RV8"] == pytest.approx((180.5, 113.75), abs=0.01)      # anchor (196.5, 113.75), rot 90
+    assert pots["RV11"] == pytest.approx((114.5, 113.75), abs=0.05)     # anchor (98.5, 113.78), rot -90
+    assert pots["RV10"] == pytest.approx((136.5, 113.75), abs=0.01)     # rot 0, 16 mm north
+
+
+def test_bicolour_led_centre():
+    if not IVP.exists():
+        pytest.skip("fx-IVP board not on this machine")
+    from check_face1590xx import board_leds
+    leds = {r: (x, y) for r, x, y in board_leds(IVP.read_text())}
+    assert leds["D201"] == pytest.approx((109.5, 128.15), abs=0.01)     # LED_D5.0mm-3: the middle pad
+    assert sorted(round(x, 2) for x, _y in leds.values()) == [109.5, 147.5, 185.5]
+
+
+def test_ivp_face_builds(ivp):
+    run = ivp["run"]
+    assert run.returncode == 0, run.stdout + run.stderr[-2000:]
+    assert "PASS" in run.stdout
+
+
+def test_ivp_face_labels(ivp):
+    rep = ivp["report"]
+    assert sorted(lab[0] for lab in rep["labels"]) == sorted(
+        ["MASTER", "PREGAIN", "BASS", "TREBLE", "TUBE", "CLEAN", "HIGH", "HI-MID", "LO-MID", "LOW"])
+    assert [n[0] for n in rep["names"]] == ["LEVEL", "FREQ"]
+    assert all(lab[4] < 103.0 for lab in rep["labels"])                 # nothing under the row-3 knobs
+    names = {n[0]: n for n in rep["names"]}
+    assert (names["LEVEL"][1] + names["LEVEL"][3]) / 2 == pytest.approx(99.0, abs=0.05)
+    assert (names["FREQ"][2] + names["FREQ"][4]) / 2 == pytest.approx(113.75, abs=0.3)
+    text = ivp["text"]
+    for s in ('"IVP PREAMP"', '"9-18 VDC"', '(gr_text "LEVEL"', '(gr_text "FREQ"'):
+        assert s in text
+    i = text.index('(gr_text "LEVEL"')
+    assert '(layer "F.Mask")' in text[i:i + 200]
+
+
+def test_ivp_face_holes_and_leds(ivp):
+    from check_face1590xx import check_face
+    rep = ivp["report"]
+    assert len(rep["holes"]) == 14
+    assert sum(1 for _x, y in rep["holes"] if abs(y - faceplate.ROW3) < 0.05) == 4
+    msgs = check_face(ivp["text"], [tuple(h) for h in rep["holes"]], faceplate.LED_FACE,
+                      labels=rep["labels"], names=rep["names"])
+    assert msgs == []
+
+
+def test_ivp_face_tayda(ivp):
+    lines = (ivp["out"] / "face-IVP-tayda-drill.txt").read_text().splitlines()
+    assert sum(1 for line in lines if line.startswith("A\t8.2\t")) == 14
+    assert "A\t8.2\t13.0\t-33.0" in lines                              # RV8, row 3, quarter-turned
+    assert [ln for ln in lines if ln.startswith(("A\t12.4", "A\t5.2"))] == [
+        "A\t12.4\t45.0\t-38.0", "A\t12.4\t45.0\t38.0",                 # two switches: no centre one under PEAK
+        "A\t5.2\t27.4\t-38.0", "A\t5.2\t27.4\t0.0", "A\t5.2\t27.4\t38.0"]
+
+
+def test_builder_rejects_bad_row_name(tmp_path):
+    if not IVP.exists():
+        pytest.skip("fx-IVP board not on this machine")
+    for bad, why in (("0=LEVEL", "ROW 1, 2 or 3"), ("2=LEVEL CONTROLS", "runs under the knob")):
+        args = [a if a != "2=LEVEL" else bad for a in IVP_ARGS]
+        run = subprocess.run([KICAD_PYTHON, str(HERE / "face_1590xx.py"), str(IVP), str(tmp_path / "face-Bad"),
+                              "face-Bad", *args], capture_output=True, text=True)
+        assert run.returncode != 0 and why in run.stdout + run.stderr
+
+
+def test_footswitches_from_headers():
+    from check_face1590xx import board_footswitches
+    if REVOLVER.exists():
+        assert board_footswitches(REVOLVER.read_text()) == [-38.0, 0.0, 38.0]
+    if IVP.exists():
+        assert board_footswitches(IVP.read_text()) == [-38.0, 38.0]

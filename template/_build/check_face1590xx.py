@@ -13,6 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import faceplate as F  # noqa: E402
+import geometry as G  # noqa: E402
 from check_full1590xx import _items  # noqa: E402
 
 HOLE_R, TOL = 4.0, 0.01
@@ -53,9 +54,10 @@ def _near(p, q, d):
     return math.hypot(p[0] - q[0], p[1] - q[1]) <= d
 
 
-def check_face(text, holes, leds, labels=None, frames=None):
+def check_face(text, holes, leds, labels=None, frames=None, names=None):
     """Return failure messages (empty = pass). holes: face (x, y) of every r 4.0 Edge.Cuts hole; leds: trefoil
-    centres. labels: optional (text, x, y) the silkscreen must carry; frames: optional F.Mask frame polygons."""
+    centres. labels: optional (text, x0, y0, x1, y1) boxes the silkscreen must carry; frames: optional F.Mask frame
+    polygons; names: optional row-name boxes on F.Mask, which sit outside the frames."""
     items = _items(text)
     msgs = []
     circles = [(i.split()[0][1:], _layer(i), _circle(i)) for i in items if i.startswith("(gr_circle")]
@@ -98,26 +100,31 @@ def check_face(text, holes, leds, labels=None, frames=None):
         msgs.append("copper fill is still open at the template's old trefoil spot (110, 127.75): refill zones")
 
     if labels is not None:
-        msgs += _check_labels(items, labels, frames or [])
+        msgs += _check_labels(items, labels, frames or [], "F.SilkS")
+    if names:
+        msgs += _check_labels(items, names, [], "F.Mask")
     return msgs
 
 
 LABEL_CLEAR = 0.75
+LED_WINDOW_R = 3.5                       # the B.Mask window behind each glow-through trefoil
 
 
 def board_pots(board_text):
     """(ref, Control, shaft x, shaft y) of every 16MM_B.MOUNT pot on a main board, in board coordinates. The shaft
-    sits 16 mm north of the footprint anchor (the centre pin); only unrotated pots are supported."""
+    sits 16 mm north of the footprint anchor (the centre pin) in the footprint's own frame, so a pot turned a quarter
+    turn (fx-IVP's outer row-3 pots) has its shaft 16 mm east or west of the anchor."""
     out = []
     for item in _items(board_text):
         if not item.startswith("(footprint") or "16MM_B.MOUNT" not in item.split("\n", 1)[0]:
             continue
         at = re.search(r'^\t\t\(at (-?[\d.]+) (-?[\d.]+)(?: (-?[\d.]+))?\)', item, re.M)
-        if at.group(3) and float(at.group(3)) % 360:
-            raise ValueError("rotated pot: " + item[:80])
+        th = math.radians(float(at.group(3) or 0))
+        sx = float(at.group(1)) - 16.0 * math.sin(th)      # KiCad: local (0, -16) turned by th, y down
+        sy = float(at.group(2)) - 16.0 * math.cos(th)
         ref = re.search(r'\(property "Reference" "([^"]+)"', item).group(1)
         ctl = re.search(r'\(property "Control" "([^"]*)"', item)
-        out.append((ref, ctl.group(1) if ctl else ref, float(at.group(1)), float(at.group(2)) - 16.0))
+        out.append((ref, ctl.group(1) if ctl else ref, round(sx, 4), round(sy, 4)))
     return sorted(out)
 
 
@@ -140,15 +147,32 @@ def _footprints(board_text):
 
 
 def board_leds(board_text):
-    """(ref, body x, body y) of every through-hole LED (LED_THT library): the midpoint of its two pads."""
+    """(ref, body x, body y) of every through-hole LED (LED_THT library): the midpoint of its two outermost pads, which
+    is the body centre for a 2-pin LED and for an inline 3-pin bi-colour one (fx-IVP's D201, LED_D5.0mm-3)."""
     out = []
     for ref, lib, fx, fy, rot, pads in _footprints(board_text):
-        if not lib.startswith("LED_THT:") or len(pads) != 2:
+        if not lib.startswith("LED_THT:") or len(pads) not in (2, 3):
             continue
         r = math.radians(rot)
         pts = [(fx + x * math.cos(r) + y * math.sin(r), fy - x * math.sin(r) + y * math.cos(r)) for _n, x, y in pads]
-        out.append((ref, round((pts[0][0] + pts[1][0]) / 2, 4), round((pts[0][1] + pts[1][1]) / 2, 4)))
+        a, b = max(((p, q) for p in pts for q in pts), key=lambda pq: math.hypot(pq[0][0] - pq[1][0], pq[0][1] - pq[1][1]))
+        out.append((ref, round((a[0] + b[0]) / 2, 4), round((a[1] + b[1]) / 2, 4)))
     return sorted(out, key=lambda led: led[1])
+
+
+def board_footswitches(board_text):
+    """Tayda Y of every footswitch: one per util-TinyFootSwitch header (a 1x08 2.54 mm socket or header) sitting
+    within 0.5 mm of where geometry.header_pin1 puts it for one of the three switch columns. A footswitch's LED is
+    not proof of a switch: fx-IVP's centre LED (PEAK) has none."""
+    out = []
+    for _ref, lib, x, y, _rot, _pads in _footprints(board_text):
+        if not re.search(r':Pin(Socket|Header)_1x08_P2\.54mm_Vertical$', lib):
+            continue
+        for sx in G.SWITCH_X:
+            hx, hy = G.header_pin1(sx)
+            if abs(x - hx) <= 0.5 and abs(y - hy) <= 0.5:
+                out.append(round(G.CENTRE[0] - sx, 4))
+    return sorted(set(out))
 
 
 def board_unsupported(board_text):
@@ -171,16 +195,22 @@ def _box_circle_gap(box, c, r):
     return math.hypot(dx, dy) - r
 
 
-def _check_labels(items, labels, frames):
-    """labels: (text, x0, y0, x1, y1) as measured on the saved board; frames: the frame polygons (unfilleted)."""
+def _check_labels(items, labels, frames, layer):
+    """labels: (text, x0, y0, x1, y1) as measured on the saved board, each on layer; frames: the frame polygons
+    (unfilleted). Every label keeps LABEL_CLEAR from the pot holes and from the LED glow-through windows (the
+    B.Mask r 3.5 circles), which a row-3 label under its knob would otherwise print across."""
     msgs = []
     texts = {re.match(r'\(gr_text "((?:[^"\\]|\\.)*)"', i).group(1).replace("\\n", "\n") for i in items
-             if i.startswith("(gr_text") and _layer(i) == "F.SilkS"}
-    holes = [(x, y) for x, y, r in (_circle(i) for i in items if i.startswith("(gr_circle") and _layer(i) == "Edge.Cuts")
-             if abs(r - HOLE_R) < 0.05]
+             if i.startswith("(gr_text") and _layer(i) == layer}
+    circles = [(_layer(i), _circle(i)) for i in items if i.startswith("(gr_circle")]
+    holes = [(x, y) for lay, (x, y, r) in circles if lay == "Edge.Cuts" and abs(r - HOLE_R) < 0.05]
+    windows = [(x, y) for lay, (x, y, r) in circles if lay == "B.Mask" and abs(r - LED_WINDOW_R) < 0.05]
     for text, *box in labels:
         if text not in texts:
-            msgs.append(f"label {text!r} is not on F.SilkS")
+            msgs.append(f"label {text!r} is not on {layer}")
+        for w in windows:
+            if _box_circle_gap(box, w, LED_WINDOW_R) < LABEL_CLEAR:
+                msgs.append(f"label {text!r} is within {LABEL_CLEAR} mm of the LED window at ({w[0]:.2f}, {w[1]:.2f})")
         if frames and not any(_box_in_poly(box, poly, LABEL_CLEAR) for poly in frames):
             msgs.append(f"label {text!r} is not inside a frame with {LABEL_CLEAR} mm to spare")
         for h in holes:

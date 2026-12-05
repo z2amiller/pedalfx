@@ -67,7 +67,9 @@ def stepped_outline(rects: list) -> list:
 
 
 COLUMNS = sorted({x for x, _y in TEMPLATE_HOLES})
-ROWS = sorted({y for _x, y in TEMPLATE_HOLES})
+ROW3 = geometry.tayda_to_board(geometry.ROW3_X, 0.0)[1]     # 113.75; the template has no holes there
+ROWS = sorted({y for _x, y in TEMPLATE_HOLES} | {ROW3})
+ROW_NAME_DX = 18.5                      # a row name's centre, left of its row's leftmost knob (fx-IVP LEVEL / FREQ)
 
 
 def frame_for(points: list) -> list:
@@ -119,11 +121,11 @@ def num(v: float) -> str:
     return s + '0' if s.endswith('.') else s
 
 
-def tayda_lines(pots: list, feet_y: list) -> list:
-    """Tayda drill lines: the pots (board shaft x, y), then a footswitch and an LED per Tayda Y in feet_y, then
-    L7's side C."""
+def tayda_lines(pots: list, switch_y: list, led_y: list) -> list:
+    """Tayda drill lines: the pots (board shaft x, y), a footswitch per Tayda Y in switch_y and an LED per Tayda Y in
+    led_y (they differ on fx-IVP, whose centre LED has no switch under it), then L7's side C."""
     holes = sorted((board_to_tayda(x, y) for x, y in pots), key=lambda h: (round(h[0], 1), h[1]))
     lines = ['A\t%s\t%s\t%s' % (num(POT_HOLE), num(tx), num(ty)) for tx, ty in holes]
-    lines += ['A\t%s\t%s\t%s' % (num(SWITCH_HOLE), num(geometry.SWITCH_X_TAYDA), num(y)) for y in feet_y]
-    lines += ['A\t%s\t%s\t%s' % (num(LED_HOLE), num(geometry.LED_X_TAYDA), num(y)) for y in feet_y]
+    lines += ['A\t%s\t%s\t%s' % (num(SWITCH_HOLE), num(geometry.SWITCH_X_TAYDA), num(y)) for y in switch_y]
+    lines += ['A\t%s\t%s\t%s' % (num(LED_HOLE), num(geometry.LED_X_TAYDA), num(y)) for y in led_y]
     return lines + SIDE_C

@@ -1,20 +1,25 @@
 """Build a 1590XX faceplate project and its Tayda drill list from a main board (KiCad python, pcbnew).
 
-usage: face_1590xx.py BOARD OUT_DIR NAME --title TEXT [--supply TEXT] --frame REFS [--frame REFS ...]
-                      [--report JSON] [--force]
+usage: face_1590xx.py BOARD OUT_DIR NAME --title TEXT [--supply TEXT] [--frame REFS ...]
+                      [--label REF=TEXT ...] [--no-label REFS ...] [--row-name ROW=TEXT ...] [--report JSON] [--force]
 
 Spec: ~/Claude/docs/superpowers/specs/2026-11-21-revolver-faceplate-design.md. Starts from the 1590XX faceplate
 template (pedalfx/template/1950XXFacePlate) and, from the board's own parts:
-- drills a hole (Edge.Cuts r 4.0) on every 16MM_B.MOUNT pot shaft (the drills follow the pots, Andy's 1590XX rule);
-- labels each pot with its Control field 12.25 mm below the hole, in the template's CONTROL text style. A label that
-  would come within 0.75 mm of its frame or a hole breaks onto two full-size lines centred on the label row (Andy's
-  fallback); only if that still crowds does it narrow its characters, down to 1.8 mm;
+- drills a hole (Edge.Cuts r 4.0) on every 16MM_B.MOUNT pot shaft (the drills follow the pots, Andy's 1590XX rule),
+  rows 1-3, a quarter-turned pot included;
+- labels each pot with its Control field 12.25 mm below the hole, in the template's CONTROL text style. --label
+  REF=TEXT replaces a pot's text and --no-label REFS drops its label: fx-IVP names each EQ band once, between its
+  Level and Freq knobs, because a row-3 label under its knob prints across the footswitch LEDs. A label that
+  would come within 0.75 mm of its frame, a hole or an LED window breaks onto two full-size lines centred on the
+  label row (Andy's fallback); only if that still crowds does it narrow its characters, down to 1.8 mm;
+- --row-name ROW=TEXT puts a row name (fx-IVP's LEVEL and FREQ) in exposed copper, 2 mm text, ROW_NAME_DX left of
+  that row's leftmost knob;
 - draws an exposed-copper (F.Mask) frame around each --frame group, stepped to the rows it occupies;
-- keeps a glow-through LED trefoil only where the board has a through-hole LED, and writes footswitch and LED lines
-  for those spots only;
+- keeps a glow-through LED trefoil only where the board has a through-hole LED, and writes an LED line for those
+  spots and a footswitch line for each Tiny footswitch header the board carries;
 - sets the title and supply text, refills the copper, saves, writes NAME-tayda-drill.txt and checks the result.
 It refuses to overwrite an existing faceplate without --force, and always refuses one that is open in KiCad. It
-stops on panel parts it does not know (toggles, other pot footprints) and on pots outside rows 1-2.
+stops on panel parts it does not know (toggles, other pot footprints) and on pots outside rows 1-3.
 """
 import argparse
 import json
@@ -29,12 +34,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import faceplate as F  # noqa: E402
 import geometry as G  # noqa: E402
-from check_face1590xx import (HOLE_R, LABEL_CLEAR, _box_circle_gap, _box_in_poly, board_leds, board_pots,  # noqa: E402
-                              board_unsupported, check_face)
+from check_face1590xx import (HOLE_R, LABEL_CLEAR, LED_WINDOW_R, _box_circle_gap, _box_in_poly,  # noqa: E402
+                              board_footswitches, board_leds, board_pots, board_unsupported, check_face)
 from fix_face1590xx import NM, is_circle, mm, v  # noqa: E402
 
 TEMPLATE_DIR, TEMPLATE = HERE.parent / "1950XXFacePlate", "1950XXFacePlate"
 MIN_CHAR_W = 1.8            # Andy's call to make: 'BOOST GAIN' needs ~1.85 mm to fit 18.5 mm (2026-11-21 ruling)
+KNOB_R = 10.5               # knobs up to 21 mm across, as check_face (fx-Electro) assumes
+ROW_NAME_SIZE = 2.0         # fx-IVP's LEVEL / FREQ, gold (F.Mask) as in the sketch Andy picked (2026-12-04)
 
 
 def copy_project(out_dir: Path, name: str) -> None:
@@ -87,38 +94,76 @@ def box(t):
     return (b.GetLeft() / NM, b.GetTop() / NM, b.GetRight() / NM, b.GetBottom() / NM)
 
 
-def fits(t, poly, holes) -> bool:
+def fits(t, poly, holes, windows=()) -> bool:
     b = box(t)
     return (poly is None or _box_in_poly(b, poly, LABEL_CLEAR)) and all(
-        _box_circle_gap(b, h, HOLE_R) >= LABEL_CLEAR for h in holes)
+        _box_circle_gap(b, h, HOLE_R) >= LABEL_CLEAR for h in holes) and all(
+        _box_circle_gap(b, w, LED_WINDOW_R) >= LABEL_CLEAR for w in windows)
 
 
-def place_labels(board, pots, poly_of, holes):
-    """Fill the CONTROL placeholders, nearest first; return the labels whose characters had to be narrowed."""
+def _copy_text(board, proto):
+    t = pcbnew.Cast_to_PCB_TEXT(proto.Duplicate())
+    board.Add(t)
+    return t
+
+
+def place_labels(board, pots, poly_of, holes, windows):
+    """Fill the CONTROL placeholders, nearest first (copying one when a board has more labels than the template's 12);
+    return the labels whose characters had to be narrowed."""
     spare = [d for d in board.GetDrawings() if d.GetClass() == "PCB_TEXT" and d.GetText() == "CONTROL"]
+    proto = spare[0]
     narrowed = []
     for ref, ctl, sx, sy in sorted(pots, key=lambda p: (p[3], F.face_x(p[2]))):
         at = (F.face_x(sx), sy + F.LABEL_DY)
-        t = min(spare, key=lambda d: math.hypot(mm(d.GetPosition())[0] - at[0], mm(d.GetPosition())[1] - at[1]))
-        spare.remove(t)
+        if spare:
+            t = min(spare, key=lambda d: math.hypot(mm(d.GetPosition())[0] - at[0], mm(d.GetPosition())[1] - at[1]))
+            spare.remove(t)
+        else:
+            t = _copy_text(board, proto)
         t.SetText(ctl)
         t.SetPosition(v(*at))
         full = t.GetTextWidth()
-        if not fits(t, poly_of.get(ref), holes) and " " in ctl:
+        if not fits(t, poly_of.get(ref), holes, windows) and " " in ctl:
             # Andy's fallback (face-Revolver, 2026-11-21): two full-size lines, centred on the label row
             t.SetText(ctl.replace(" ", "\n", 1))
             t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
             narrowed.append((ref, ctl, "two lines"))
-        while not fits(t, poly_of.get(ref), holes):
+        while not fits(t, poly_of.get(ref), holes, windows):
             w = round(t.GetTextWidth() / NM - 0.1, 2)
             if w < MIN_CHAR_W - 1e-9:
-                sys.exit(f"label {ctl!r} ({ref}) does not fit even at {MIN_CHAR_W} mm characters")
+                hit = [w for w in windows if _box_circle_gap(box(t), w, LED_WINDOW_R) < LABEL_CLEAR]
+                sys.exit(f"label {ctl!r} ({ref}) does not fit even at {MIN_CHAR_W} mm characters"
+                         + (f": it crosses the LED window at {hit[0]}; name the column once with --label on the knob"
+                            f" above and --no-label {ref}" if hit else ""))
             t.SetTextWidth(int(round(w * NM)))
         if t.GetTextWidth() != full:
             narrowed.append((ref, ctl, "%.2f mm characters" % (t.GetTextWidth() / NM)))
     for d in spare:
         board.Delete(d)
     return narrowed
+
+
+def place_row_names(board, names, pots):
+    """One exposed-copper row name per (row y, text), centred on the row's hole line ROW_NAME_DX left of its leftmost
+    knob. Starts from the PEDALNAME text so the face and font match the title."""
+    proto = [d for d in board.GetDrawings() if d.GetClass() == "PCB_TEXT" and d.GetText() == "PEDALNAME"][0]
+    placed = []
+    for row_y, text in names:
+        xs = [F.face_x(sx) for _r, _c, sx, sy in pots if abs(sy - row_y) <= 0.5]
+        if not xs:
+            sys.exit(f"--row-name {text!r}: no knob on that row")
+        t = _copy_text(board, proto)
+        t.SetText(text)
+        t.SetTextAngleDegrees(0)
+        t.SetTextSize(pcbnew.VECTOR2I(int(ROW_NAME_SIZE * NM), int(ROW_NAME_SIZE * NM)))
+        t.SetTextThickness(int(0.4 * NM))
+        t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
+        t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+        t.SetPosition(v(min(xs) - F.ROW_NAME_DX, row_y))
+        if _box_circle_gap(box(t), (min(xs), row_y), KNOB_R) < LABEL_CLEAR:
+            sys.exit(f"--row-name {text!r} runs under the knob at face x {min(xs)}: shorten it")
+        placed.append((text, min(xs) - F.ROW_NAME_DX, row_y))
+    return placed
 
 
 def led_spots(board_text):
@@ -154,15 +199,19 @@ def set_text(board, old: str, new: str) -> None:
     hits[0].SetText(new)
 
 
-def measured_labels(pcb_path: Path, pots):
-    """(text, x0, y0, x1, y1) of each pot's label on the SAVED board, found by position (texts repeat)."""
+def measured_labels(pcb_path: Path, pots, names=()):
+    """(text, x0, y0, x1, y1) of each pot's label, then of each row name, on the SAVED board, found by position
+    (texts repeat)."""
     saved = pcbnew.LoadBoard(str(pcb_path))
-    texts = [d for d in saved.GetDrawings() if d.GetClass() == "PCB_TEXT" and d.GetLayer() == pcbnew.F_SilkS]
     out = []
-    for _ref, ctl, sx, sy in pots:
-        at = (F.face_x(sx), sy + F.LABEL_DY)
-        t = min(texts, key=lambda d: math.hypot(mm(d.GetPosition())[0] - at[0], mm(d.GetPosition())[1] - at[1]))
-        out.append([t.GetText(), *box(t)])
+    for layer, spots in ((pcbnew.F_SilkS, [(F.face_x(sx), sy + F.LABEL_DY) for _r, _c, sx, sy in pots]),
+                         (pcbnew.F_Mask, [(x, y) for _t, x, y in names])):
+        texts = [d for d in saved.GetDrawings() if d.GetClass() == "PCB_TEXT" and d.GetLayer() == layer]
+        rows = []
+        for at in spots:
+            t = min(texts, key=lambda d: math.hypot(mm(d.GetPosition())[0] - at[0], mm(d.GetPosition())[1] - at[1]))
+            rows.append([t.GetText(), *box(t)])
+        out.append(rows)
     return out
 
 
@@ -174,6 +223,9 @@ def main() -> None:
     ap.add_argument("--title", required=True)
     ap.add_argument("--supply", default=None)
     ap.add_argument("--frame", action="append", default=[], help="comma-separated pot refs drawn inside one frame")
+    ap.add_argument("--label", action="append", default=[], help="REF=TEXT: label this pot TEXT, not its Control")
+    ap.add_argument("--no-label", action="append", default=[], help="comma-separated pot refs that get no label")
+    ap.add_argument("--row-name", action="append", default=[], help="ROW=TEXT: a row name (row 1, 2 or 3)")
     ap.add_argument("--report", default=None)
     ap.add_argument("--force", action="store_true", help="overwrite an existing faceplate (never one open in KiCad)")
     a = ap.parse_args()
@@ -193,8 +245,19 @@ def main() -> None:
     pots = board_pots(board_text)
     off_row = [(r, sy) for r, _c, _x, sy in pots if min(abs(sy - row) for row in F.ROWS) > 0.5]
     if off_row:
-        sys.exit("pot shaft(s) not on row 1 or 2 (row 3 is not supported): "
-                 + ", ".join(f"{r} at y {y:.2f}" for r, y in off_row))
+        sys.exit("pot shaft(s) not on row 1, 2 or 3: " + ", ".join(f"{r} at y {y:.2f}" for r, y in off_row))
+    known = {p[0] for p in pots}
+    bad = [s for s in a.label if "=" not in s] + [s for s in a.row_name if s.split("=", 1)[0] not in ("1", "2", "3")
+                                                  or "=" not in s]
+    if bad:
+        sys.exit("--label wants REF=TEXT and --row-name wants ROW=TEXT with ROW 1, 2 or 3; got: " + ", ".join(bad))
+    relabel = dict(s.split("=", 1) for s in a.label)
+    unlabelled = {r.strip() for s in a.no_label for r in s.split(",") if r.strip()}
+    names = [(F.ROWS[int(s.split("=", 1)[0]) - 1], s.split("=", 1)[1]) for s in a.row_name]
+    stray = (set(relabel) | unlabelled) - known
+    if stray:
+        sys.exit("--label / --no-label name refs that are not pots: " + ", ".join(sorted(stray)))
+    labelled = [(r, relabel.get(r, c), x, y) for r, c, x, y in pots if r not in unlabelled]
     leds = led_spots(board_text)
     by_ref = {p[0]: p for p in pots}
     groups = [[by_ref[r.strip()] for r in g.split(",")] for g in a.frame]
@@ -209,7 +272,8 @@ def main() -> None:
             for part in trefoil_parts(board, spot):
                 board.Delete(part)
     set_holes(board, holes)
-    narrowed = place_labels(board, pots, poly_of, holes)
+    narrowed = place_labels(board, labelled, poly_of, holes, leds)
+    placed_names = place_row_names(board, names, pots)
     for poly in polys:
         draw_frame(board, poly)
     set_text(board, "PEDALNAME", a.title)
@@ -219,13 +283,15 @@ def main() -> None:
     board.Save(str(pcb))
 
     drill = out_dir / (a.name + "-tayda-drill.txt")
-    feet = sorted(round(G.CENTRE[0] - (F.FACE_MIRROR - x), 4) for x, _y in leds)     # Tayda Y under each LED
-    drill.write_text("\n".join(F.tayda_lines([(sx, sy) for _r, _c, sx, sy in pots], feet)) + "\n")
+    led_y = sorted(round(G.CENTRE[0] - (F.FACE_MIRROR - x), 4) for x, _y in leds)     # Tayda Y of each LED
+    drill.write_text("\n".join(F.tayda_lines([(sx, sy) for _r, _c, sx, sy in pots], board_footswitches(board_text),
+                                             led_y)) + "\n")
 
-    labels = measured_labels(pcb, pots)
-    msgs = check_face(pcb.read_text(), holes, leds, labels=labels, frames=polys)
+    labels, row_names = measured_labels(pcb, labelled, placed_names)
+    msgs = check_face(pcb.read_text(), holes, leds, labels=labels, frames=polys, names=row_names)
     if a.report:
-        Path(a.report).write_text(json.dumps({"pots": pots, "labels": labels, "frames": polys, "holes": holes}))
+        Path(a.report).write_text(json.dumps({"pots": pots, "labels": labels, "names": row_names, "frames": polys,
+                                              "holes": holes}))
     for ref, ctl, how in narrowed:
         print(f"label {ref} {ctl!r} did not fit on one full-size line: {how}")
     for m in msgs:
