@@ -244,7 +244,8 @@ def test_builder_rejects_unknown_panel_part(tmp_path):
 IVP = Path.home() / "Documents/repos/fx-IVP/fx-IVP.kicad_pcb"
 IVP_ARGS = ["--title", "IVP PREAMP", "--supply", "9-18 VDC",
             "--label", "RV4=HIGH", "--label", "RV5=HI-MID", "--label", "RV6=LO-MID", "--label", "RV7=LOW",
-            "--no-label", "RV8,RV9,RV10,RV11", "--row-name", "2=LEVEL", "--row-name", "3=FREQ"]
+            "--no-label", "RV8,RV9,RV10,RV11", "--row-name", "2=LEVEL", "--row-name", "3=FREQ",
+            "--led-label", "1:left=ON", "--led-label", "2:above=PEAK", "--led-label", "3:right=CHANNEL"]
 
 
 @pytest.fixture(scope="module")
@@ -286,20 +287,52 @@ def test_ivp_face_builds(ivp):
     assert "PASS" in run.stdout
 
 
+def test_project_names_its_own_schematic(ivp):
+    """board.Save writes the project file again, and it carried the template's top-level sheet name with it."""
+    pro = json.loads((ivp["out"] / "face-IVP.kicad_pro").read_text())
+    sheets = pro["schematic"]["top_level_sheets"]
+    assert [(s["filename"], s["name"]) for s in sheets] == [("face-IVP.kicad_sch", "face-IVP")]
+
+
 def test_ivp_face_labels(ivp):
     rep = ivp["report"]
     assert sorted(lab[0] for lab in rep["labels"]) == sorted(
         ["MASTER", "PREGAIN", "BASS", "TREBLE", "TUBE", "CLEAN", "HIGH", "HI-MID", "LO-MID", "LOW"])
-    assert [n[0] for n in rep["names"]] == ["LEVEL", "FREQ"]
+    assert [n[0] for n in rep["names"]] == ["LEVEL", "FREQ", "ON", "PEAK", "CHANNEL"]
     assert all(lab[4] < 103.0 for lab in rep["labels"])                 # nothing under the row-3 knobs
     names = {n[0]: n for n in rep["names"]}
-    assert (names["LEVEL"][1] + names["LEVEL"][3]) / 2 == pytest.approx(99.0, abs=0.05)
+    assert (names["LEVEL"][1] + names["LEVEL"][3]) / 2 == pytest.approx(99.0, abs=0.15)  # glyph side bearings
     assert (names["FREQ"][2] + names["FREQ"][4]) / 2 == pytest.approx(113.75, abs=0.3)
     text = ivp["text"]
     for s in ('"IVP PREAMP"', '"9-18 VDC"', '(gr_text "LEVEL"', '(gr_text "FREQ"'):
         assert s in text
     i = text.index('(gr_text "LEVEL"')
     assert '(layer "F.Mask")' in text[i:i + 200]
+
+
+def test_ivp_led_labels(ivp):
+    names = {n[0]: n[1:] for n in ivp["report"]["names"]}
+    on, peak, ch = names["ON"], names["PEAK"], names["CHANNEL"]
+    assert on[2] == pytest.approx(112.5 - 3.5 - 0.8, abs=0.01)          # ink right edge, left of the bypass LED
+    assert ch[0] == pytest.approx(188.5 + 3.5 + 0.8, abs=0.01)          # ink left edge, right of the channel LED
+    assert (peak[0] + peak[2]) / 2 == pytest.approx(150.5, abs=0.01)    # centred over the PEAK LED
+    assert peak[3] == pytest.approx(128.15 - 3.5 - 0.8, abs=0.01)       # ink bottom above its window
+    for x0, y0, x1, y1 in (on, ch):
+        assert (y0 + y1) / 2 == pytest.approx(128.15, abs=0.01)
+    import math
+    for kx in (139.5, 161.5):                                           # PEAK clears both 21 mm knobs
+        gap = math.hypot(max(peak[0] - kx, 0, kx - peak[2]), max(peak[1] - 113.75, 0, 113.75 - peak[3])) - 10.5
+        assert gap >= 0.25
+
+
+def test_builder_rejects_led_label_under_knob(tmp_path):
+    if not IVP.exists():
+        pytest.skip("fx-IVP board not on this machine")
+    for bad, why in (("1:above=ON", "runs under the knob"), ("2:below=PEAK", "SIDE left, right or above")):
+        args = [a if a != "1:left=ON" else bad for a in IVP_ARGS]
+        run = subprocess.run([KICAD_PYTHON, str(HERE / "face_1590xx.py"), str(IVP), str(tmp_path / "face-Bad"),
+                              "face-Bad", *args], capture_output=True, text=True)
+        assert run.returncode != 0 and why in run.stdout + run.stderr
 
 
 def test_ivp_face_holes_and_leds(ivp):

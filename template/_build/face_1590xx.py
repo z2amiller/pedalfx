@@ -1,7 +1,8 @@
 """Build a 1590XX faceplate project and its Tayda drill list from a main board (KiCad python, pcbnew).
 
 usage: face_1590xx.py BOARD OUT_DIR NAME --title TEXT [--supply TEXT] [--frame REFS ...]
-                      [--label REF=TEXT ...] [--no-label REFS ...] [--row-name ROW=TEXT ...] [--report JSON] [--force]
+                      [--label REF=TEXT ...] [--no-label REFS ...] [--row-name ROW=TEXT ...]
+                      [--led-label SPOT:SIDE=TEXT ...] [--report JSON] [--force]
 
 Spec: ~/Claude/docs/superpowers/specs/2026-11-21-revolver-faceplate-design.md. Starts from the 1590XX faceplate
 template (pedalfx/template/1950XXFacePlate) and, from the board's own parts:
@@ -14,6 +15,10 @@ template (pedalfx/template/1950XXFacePlate) and, from the board's own parts:
   label row (Andy's fallback); only if that still crowds does it narrow its characters, down to 1.8 mm;
 - --row-name ROW=TEXT puts a row name (fx-IVP's LEVEL and FREQ) in exposed copper, 2 mm text, ROW_NAME_DX left of
   that row's leftmost knob;
+- --led-label SPOT:SIDE=TEXT names a footswitch LED in the same 2 mm exposed-copper text, on its left, right or above
+  it, LED_LABEL_GAP clear of its glow-through window. SPOT counts the template's LED spots from the player's left
+  (1-3). fx-IVP: ON left of the bypass LED, PEAK above the centre one, CHANNEL right of the channel LED; the fleet's
+  usual spot, 4.85 mm above every LED, is under fx-IVP's row-3 knobs;
 - draws an exposed-copper (F.Mask) frame around each --frame group, stepped to the rows it occupies;
 - keeps a glow-through LED trefoil only where the board has a through-hole LED, and writes an LED line for those
   spots and a footswitch line for each Tiny footswitch header the board carries;
@@ -41,7 +46,10 @@ from fix_face1590xx import NM, is_circle, mm, v  # noqa: E402
 TEMPLATE_DIR, TEMPLATE = HERE.parent / "1950XXFacePlate", "1950XXFacePlate"
 MIN_CHAR_W = 1.8            # Andy's call to make: 'BOOST GAIN' needs ~1.85 mm to fit 18.5 mm (2026-11-21 ruling)
 KNOB_R = 10.5               # knobs up to 21 mm across, as check_face (fx-Electro) assumes
-ROW_NAME_SIZE = 2.0         # fx-IVP's LEVEL / FREQ, gold (F.Mask) as in the sketch Andy picked (2026-12-04)
+ANNOT_H, ANNOT_W = 2.0, 1.8  # gold (F.Mask) row names and LED labels; PEAK at this size clears 21 mm knobs by 0.45 mm
+LED_LABEL_GAP = 0.8         # an LED label's ink to its glow-through window: LABEL_CLEAR plus rounding margin
+KNOB_CLEAR = 0.25           # an LED label's ink to a 21 mm knob's edge
+BORDER = (81.25, 45.75, 218.75, 134.25)   # inner edges of the template's exposed-copper border lines
 
 
 def copy_project(out_dir: Path, name: str) -> None:
@@ -52,6 +60,18 @@ def copy_project(out_dir: Path, name: str) -> None:
     pro.setdefault("meta", {})["filename"] = name + ".kicad_pro"
     (out_dir / (name + ".kicad_pro")).write_text(json.dumps(pro, indent=2) + "\n")
     shutil.copy(TEMPLATE_DIR / ".gitignore", out_dir / ".gitignore")
+
+
+def name_schematic(out_dir: Path, name: str) -> None:
+    """board.Save rewrites the project file from the template's project, top-level sheet included; point that
+    sheet at this face's own schematic (KiCad otherwise finds no 1950XXFacePlate.kicad_sch and renames it on open)."""
+    path = out_dir / (name + ".kicad_pro")
+    pro = json.loads(path.read_text())
+    sheets = pro.setdefault("schematic", {}).setdefault("top_level_sheets", [])
+    for s in sheets:
+        if s.get("filename") == TEMPLATE + ".kicad_sch":
+            s["filename"], s["name"] = name + ".kicad_sch", name
+    path.write_text(json.dumps(pro, indent=2) + "\n")
 
 
 def frame_poly(group):
@@ -155,7 +175,7 @@ def place_row_names(board, names, pots):
         t = _copy_text(board, proto)
         t.SetText(text)
         t.SetTextAngleDegrees(0)
-        t.SetTextSize(pcbnew.VECTOR2I(int(ROW_NAME_SIZE * NM), int(ROW_NAME_SIZE * NM)))
+        t.SetTextSize(pcbnew.VECTOR2I(int(ANNOT_W * NM), int(ANNOT_H * NM)))
         t.SetTextThickness(int(0.4 * NM))
         t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
         t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
@@ -163,6 +183,46 @@ def place_row_names(board, names, pots):
         if _box_circle_gap(box(t), (min(xs), row_y), KNOB_R) < LABEL_CLEAR:
             sys.exit(f"--row-name {text!r} runs under the knob at face x {min(xs)}: shorten it")
         placed.append((text, min(xs) - F.ROW_NAME_DX, row_y))
+    return placed
+
+
+def ink(t):
+    """The (x0, y0, x1, y1) of a text's rendered glyphs; box() adds KiCad's line spacing above and below."""
+    b = t.GetEffectiveTextShape().BBox()
+    return (b.GetLeft() / NM, b.GetTop() / NM, b.GetRight() / NM, b.GetBottom() / NM)
+
+
+def place_led_labels(board, specs, leds, pots):
+    """One exposed-copper label per (spot, side, text) beside or above a template LED spot that has an LED. Returns
+    (text, anchor x, anchor y) of each, for measuring after the save."""
+    proto = [d for d in board.GetDrawings() if d.GetClass() == "PCB_TEXT" and d.GetText() == "PEDALNAME"][0]
+    knobs = [(F.face_x(sx), sy) for _r, _c, sx, sy in pots]
+    placed = []
+    for spot, side, text in specs:
+        lx, ly = F.LED_FACE[spot - 1]
+        if (lx, ly) not in leds:
+            sys.exit(f"--led-label {text!r}: no LED at spot {spot} (face x {lx})")
+        t = _copy_text(board, proto)
+        t.SetText(text)
+        t.SetTextAngleDegrees(0)
+        t.SetTextSize(pcbnew.VECTOR2I(int(ANNOT_W * NM), int(ANNOT_H * NM)))
+        t.SetTextThickness(int(0.4 * NM))
+        t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
+        t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+        t.SetPosition(v(lx, ly))
+        x0, y0, x1, y1 = ink(t)
+        reach = LED_WINDOW_R + LED_LABEL_GAP
+        dx, dy = {"left": (lx - reach - x1, ly - (y0 + y1) / 2), "right": (lx + reach - x0, ly - (y0 + y1) / 2),
+                  "above": (lx - (x0 + x1) / 2, ly - reach - y1)}[side]
+        t.Move(v(dx, dy))
+        b = ink(t)
+        hit = [k for k in knobs if _box_circle_gap(b, k, KNOB_R) < KNOB_CLEAR]
+        if hit:
+            sys.exit(f"--led-label {text!r} {side} of LED {spot} runs under the knob at face {hit[0]}: try another side")
+        if not (BORDER[0] + LABEL_CLEAR <= b[0] and b[2] <= BORDER[2] - LABEL_CLEAR and b[3] <= BORDER[3] - LABEL_CLEAR):
+            sys.exit(f"--led-label {text!r} {side} of LED {spot} reaches the border: shorten it or try another side")
+        p = t.GetPosition()
+        placed.append((text, p.x / NM, p.y / NM))
     return placed
 
 
@@ -200,8 +260,8 @@ def set_text(board, old: str, new: str) -> None:
 
 
 def measured_labels(pcb_path: Path, pots, names=()):
-    """(text, x0, y0, x1, y1) of each pot's label, then of each row name, on the SAVED board, found by position
-    (texts repeat)."""
+    """(text, x0, y0, x1, y1) of each pot's label, then of each gold row name or LED label, on the SAVED board, found
+    by position (texts repeat)."""
     saved = pcbnew.LoadBoard(str(pcb_path))
     out = []
     for layer, spots in ((pcbnew.F_SilkS, [(F.face_x(sx), sy + F.LABEL_DY) for _r, _c, sx, sy in pots]),
@@ -210,7 +270,7 @@ def measured_labels(pcb_path: Path, pots, names=()):
         rows = []
         for at in spots:
             t = min(texts, key=lambda d: math.hypot(mm(d.GetPosition())[0] - at[0], mm(d.GetPosition())[1] - at[1]))
-            rows.append([t.GetText(), *box(t)])
+            rows.append([t.GetText(), *(box(t) if layer == pcbnew.F_SilkS else ink(t))])   # gold text: its glyphs
         out.append(rows)
     return out
 
@@ -226,6 +286,8 @@ def main() -> None:
     ap.add_argument("--label", action="append", default=[], help="REF=TEXT: label this pot TEXT, not its Control")
     ap.add_argument("--no-label", action="append", default=[], help="comma-separated pot refs that get no label")
     ap.add_argument("--row-name", action="append", default=[], help="ROW=TEXT: a row name (row 1, 2 or 3)")
+    ap.add_argument("--led-label", action="append", default=[],
+                    help="SPOT:SIDE=TEXT: label LED spot 1-3 (player's left to right) on its left, right or above")
     ap.add_argument("--report", default=None)
     ap.add_argument("--force", action="store_true", help="overwrite an existing faceplate (never one open in KiCad)")
     a = ap.parse_args()
@@ -249,8 +311,17 @@ def main() -> None:
     known = {p[0] for p in pots}
     bad = [s for s in a.label if "=" not in s] + [s for s in a.row_name if s.split("=", 1)[0] not in ("1", "2", "3")
                                                   or "=" not in s]
+    led_specs = []
+    for s in a.led_label:
+        head, _eq, text = s.partition("=")
+        spot, _colon, side = head.partition(":")
+        if not text or spot not in ("1", "2", "3") or side not in ("left", "right", "above"):
+            bad.append(s)
+        else:
+            led_specs.append((int(spot), side, text))
     if bad:
-        sys.exit("--label wants REF=TEXT and --row-name wants ROW=TEXT with ROW 1, 2 or 3; got: " + ", ".join(bad))
+        sys.exit("--label wants REF=TEXT, --row-name ROW=TEXT with ROW 1, 2 or 3, and --led-label SPOT:SIDE=TEXT with"
+                 " SPOT 1-3 and SIDE left, right or above; got: " + ", ".join(bad))
     relabel = dict(s.split("=", 1) for s in a.label)
     unlabelled = {r.strip() for s in a.no_label for r in s.split(",") if r.strip()}
     names = [(F.ROWS[int(s.split("=", 1)[0]) - 1], s.split("=", 1)[1]) for s in a.row_name]
@@ -273,7 +344,7 @@ def main() -> None:
                 board.Delete(part)
     set_holes(board, holes)
     narrowed = place_labels(board, labelled, poly_of, holes, leds)
-    placed_names = place_row_names(board, names, pots)
+    placed_names = place_row_names(board, names, pots) + place_led_labels(board, led_specs, leds, pots)
     for poly in polys:
         draw_frame(board, poly)
     set_text(board, "PEDALNAME", a.title)
@@ -281,6 +352,7 @@ def main() -> None:
         set_text(board, "9 VDC", a.supply)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     board.Save(str(pcb))
+    name_schematic(out_dir, a.name)
 
     drill = out_dir / (a.name + "-tayda-drill.txt")
     led_y = sorted(round(G.CENTRE[0] - (F.FACE_MIRROR - x), 4) for x, _y in leds)     # Tayda Y of each LED
