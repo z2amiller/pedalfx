@@ -93,544 +93,13 @@
 	)
 	(footprint "ToolHole_NPTH_0.5mm"
 		(layer "F.Cu")
-		(uuid "0abc9358-6823-4b32-86e4-3ed13d148b4a")
-		(at 139.5 58)
-		(property "Reference" "H3"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "a218c10e-5911-4426-a467-6ec476c2614e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ToolHole"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a199dd5c-c2bf-48dc-8bec-1dee285e495d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fa3120ff-db08-4eb6-84be-38dd7f378f3b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "561f9084-624f-4b09-9eb3-5d547c103f5a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(attr board_only exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 0.5 0.5)
-			(drill 0.5)
-			(layers "*.Cu" "*.Mask")
-			(uuid "4bc7418b-7f3d-47e2-9657-8166da361a03")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "ToolHole_NPTH_0.5mm"
-		(layer "F.Cu")
-		(uuid "4c6f80ff-2dbc-416b-8a66-be7fb5aaf103")
-		(at 117.5 83.3)
-		(property "Reference" "H8"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "a3443962-ba99-479b-b867-605f43de76d6")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ToolHole"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "524b5357-b140-4a17-8eed-d8c10c6aae81")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "50d5bc26-2d5f-4442-ac2e-de8029149e35")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2a07ed59-ebd9-4a99-927b-3a6bd641b81d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(attr board_only exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 0.5 0.5)
-			(drill 0.5)
-			(layers "*.Cu" "*.Mask")
-			(uuid "d3c404fe-b128-42fd-88f0-6a979e925012")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "ToolHole_NPTH_0.5mm"
-		(layer "F.Cu")
-		(uuid "4fecf9cc-76a2-434a-be09-446c398fb740")
-		(at 95.5 83.3)
-		(property "Reference" "H7"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "5813c0b6-3bd5-458b-9cc7-db28a55e378f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ToolHole"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7d9bbba1-3ce6-4ee8-bbdb-4d1e464d4472")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9e706966-4680-423e-9cfc-c2f5fe0ac83f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "da77a674-7ac0-4c80-802a-bf95be3d209a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(attr board_only exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 0.5 0.5)
-			(drill 0.5)
-			(layers "*.Cu" "*.Mask")
-			(uuid "dc4c5d42-9372-4763-a522-8b2b0b0cc764")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "ToolHole_NPTH_0.5mm"
-		(layer "F.Cu")
-		(uuid "68bbe655-bccf-48f9-bad8-8114d29023d7")
-		(at 161.5 58)
-		(property "Reference" "H4"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "7deeb803-ac9b-4f9e-a22b-2587ca8bf9af")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ToolHole"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "85c02473-bf7a-4512-92e4-0723eec54061")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ceefa791-dbf6-4fc3-997c-8ce3cd674847")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "72e90d97-ebc8-4e73-9b6f-23e6e4ca1ba2")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(attr board_only exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 0.5 0.5)
-			(drill 0.5)
-			(layers "*.Cu" "*.Mask")
-			(uuid "0316f652-c9bf-4ad2-8c4f-3cfcd1cf660a")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "ToolHole_NPTH_0.5mm"
-		(layer "F.Cu")
-		(uuid "6e6708ee-1c5a-4c6f-996e-87878bde8abb")
-		(at 95.5 58)
-		(property "Reference" "H1"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "151c0b1c-1824-4fc0-9dc8-3dedad71e9dc")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ToolHole"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c8f95bb1-1138-45f6-9afe-a78c26865bc7")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "02c45dcd-255e-457f-908e-1619eb63596a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "96c4417b-162f-46f9-94ee-1dd4c0c0a1bd")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(attr board_only exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 0.5 0.5)
-			(drill 0.5)
-			(layers "*.Cu" "*.Mask")
-			(uuid "077d4d9b-46cb-40b6-a180-601a6b82767c")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "ToolHole_NPTH_0.5mm"
-		(layer "F.Cu")
-		(uuid "961b75f3-887a-4408-a1d4-8062e6e865b3")
-		(at 205.5 58)
-		(property "Reference" "H6"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "f5fd8bd2-b5e3-4d17-912d-770ca788b3ff")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ToolHole"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8dda5a39-c2d8-4c82-876a-c62d575a8ff8")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a4ba8a75-e5f5-41e3-b603-62d87f4a5653")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "bfab87b6-ecad-4b28-be72-04b221ddfa3a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(attr board_only exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 0.5 0.5)
-			(drill 0.5)
-			(layers "*.Cu" "*.Mask")
-			(uuid "6ee2cc97-e49c-465f-b208-329d6e1e2a6a")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "ToolHole_NPTH_0.5mm"
-		(layer "F.Cu")
-		(uuid "b32ee899-feaf-473c-96b6-cb21d5121783")
-		(at 117.5 58)
-		(property "Reference" "H2"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "dc54d58a-931d-4a21-9f50-c6fa397aa407")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ToolHole"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2c5a0b03-cf48-4415-9021-34a5cbe55e0f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0711b39f-c3b0-443b-b3ba-e79ab3b15bb1")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9d31970c-648b-4dec-b90a-0516be8768c4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(attr board_only exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 0.5 0.5)
-			(drill 0.5)
-			(layers "*.Cu" "*.Mask")
-			(uuid "994b0644-053d-4dec-abcc-90f01c58bc4e")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "ToolHole_NPTH_0.5mm"
-		(layer "F.Cu")
-		(uuid "b8fb7c48-493e-4cb5-97d3-4f8415227073")
-		(at 161.5 83.3)
-		(property "Reference" "H10"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "3d1ba711-fb9b-4887-891d-6c7ea7b8259d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ToolHole"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "794e76a3-1070-4e1c-9db2-9047b58d43d6")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "126586a8-2d94-4e87-a136-900db523cb30")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "32956f40-59b7-4141-acf7-a92434b0361f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(attr board_only exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 0.5 0.5)
-			(drill 0.5)
-			(layers "*.Cu" "*.Mask")
-			(uuid "b74c428c-6e11-407a-a049-05a2f11eb4ca")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "ToolHole_NPTH_0.5mm"
-		(layer "F.Cu")
-		(uuid "d418adf3-4a7b-4829-9461-cc1a7b8846a4")
-		(at 205.5 83.3)
-		(property "Reference" "H12"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "d91ebe94-cd89-4094-bd74-672e64ed2629")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ToolHole"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "64ab2faa-783f-4234-96d6-42123dd603c4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e7cb2cb8-af4e-46ff-9677-9f9a98a9a542")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "220601c8-7f12-4f15-b02c-3cd2b99f45be")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(attr board_only exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 0.5 0.5)
-			(drill 0.5)
-			(layers "*.Cu" "*.Mask")
-			(uuid "b4ef3d14-33cb-474f-bbe5-0bc59ef924bd")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "ToolHole_NPTH_0.5mm"
-		(layer "F.Cu")
-		(uuid "dc07f7d8-9c98-4400-8ae3-468d1fda48d1")
+		(uuid "08f8b452-75a8-4236-83c3-691572806e8f")
 		(at 183.5 83.3)
 		(property "Reference" "H11"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "e64da67f-dc22-4a1f-8628-53990ad135e2")
+			(uuid "77540e4a-2644-4f07-8b04-4edbc83b9399")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -641,7 +110,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "1b548340-fc61-4001-a02f-24d1305f9d81")
+			(uuid "31a25e51-757e-403a-b16f-fdc281b7a423")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -652,7 +121,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e4a141fd-2865-4fda-8514-9d6179d7532e")
+			(uuid "510ab10e-2c74-4581-b29b-92d44d6e7323")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -663,7 +132,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "598b13f9-0bfc-443b-af8b-c99bdc9d4674")
+			(uuid "cef8a12f-2cdc-46fa-b3f2-52e3f22ae60f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -677,19 +146,19 @@
 			(size 0.5 0.5)
 			(drill 0.5)
 			(layers "*.Cu" "*.Mask")
-			(uuid "a04953b2-2b7b-4364-9a9f-44032bd6f40d")
+			(uuid "847a54fb-0873-4979-9a11-b0108ca39177")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "ToolHole_NPTH_0.5mm"
 		(layer "F.Cu")
-		(uuid "dc247807-cfc0-41af-a077-2b957a89eeca")
-		(at 139.5 83.3)
-		(property "Reference" "H9"
+		(uuid "35eda7e1-2705-4adf-893d-a3d1e54867a0")
+		(at 205.5 83.3)
+		(property "Reference" "H12"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "a4782d7c-a7a5-4173-8919-542b1c8b1922")
+			(uuid "53d388cb-a5d3-45a1-9411-7cb6365a9085")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -700,7 +169,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "94ec8a77-3e30-4867-adb2-baaf3978b5be")
+			(uuid "0afa4f05-27c7-4b4e-9f9d-77c67a5de97d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -711,7 +180,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a52da864-b956-42a8-a009-eb455af3beea")
+			(uuid "51ea1f20-cb95-4b47-8186-6702787d796c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -722,7 +191,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "f48c18eb-826f-4cec-b2a0-e61e265e0bea")
+			(uuid "31c8b9ab-af25-46c4-9ea2-736c16109ae0")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -736,19 +205,137 @@
 			(size 0.5 0.5)
 			(drill 0.5)
 			(layers "*.Cu" "*.Mask")
-			(uuid "f0189302-ff2b-4f63-a5d7-03b8f1702653")
+			(uuid "6f374f83-392e-4da9-97f3-764e857ecc8e")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "ToolHole_NPTH_0.5mm"
 		(layer "F.Cu")
-		(uuid "f5e8f325-b02b-42f0-b689-04665ea07a54")
+		(uuid "3924a5f9-9c96-4b35-b04e-00fe81e7c8e0")
+		(at 205.5 58)
+		(property "Reference" "H6"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c4cb8922-5aad-432c-a76b-ef7ebe0cd09a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ToolHole"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c3840774-0cdc-4399-8ff5-8fd76f19ba23")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e754969f-ba34-4ceb-bf39-83d95c751957")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8ecacc17-f226-4ed8-89e1-b88f99ea84fb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 0.5 0.5)
+			(drill 0.5)
+			(layers "*.Cu" "*.Mask")
+			(uuid "e5ac4de1-e6e3-41cf-8127-4ceff376f8ed")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "ToolHole_NPTH_0.5mm"
+		(layer "F.Cu")
+		(uuid "45bbf767-972b-44ff-803f-3c0f8ba71c12")
+		(at 139.5 58)
+		(property "Reference" "H3"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f3b60210-0a43-445a-802e-907f894e5e97")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ToolHole"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c147162a-22d3-425f-ac19-a4eeebbea596")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ed42edb1-92a1-4a21-af92-f3ff832f80ad")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e2584204-bb1e-4aab-9c9f-9792747868e1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 0.5 0.5)
+			(drill 0.5)
+			(layers "*.Cu" "*.Mask")
+			(uuid "c9363a12-b114-4247-bdab-5eaa60a441a2")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "ToolHole_NPTH_0.5mm"
+		(layer "F.Cu")
+		(uuid "52714c3a-2ec3-426e-a5f6-dc2396f78614")
 		(at 183.5 58)
 		(property "Reference" "H5"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "b6f2a52e-f597-4d87-81ad-344a85d3c06a")
+			(uuid "e84a87ba-e93d-49ea-b104-c059b1940779")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -759,7 +346,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "8cb113b4-504a-4d2c-afbe-5e7ecfadf4eb")
+			(uuid "becae0b7-c767-4da7-ac74-5455d27e8216")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -770,7 +357,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "d02d6573-ec9b-45fe-9275-8af5f17212e0")
+			(uuid "c251aae7-eaf2-4688-9e3f-c483dc434c3d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -781,7 +368,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "dce5e2df-27db-42d5-b565-a215f0282996")
+			(uuid "c9690b4e-ed9d-4dc3-9cac-6b015ea33d51")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -795,7 +382,420 @@
 			(size 0.5 0.5)
 			(drill 0.5)
 			(layers "*.Cu" "*.Mask")
-			(uuid "921b1e33-1917-4a74-979e-4a2f9d7a15a5")
+			(uuid "78e8d399-1a0c-463b-8070-99cae97ca0f8")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "ToolHole_NPTH_0.5mm"
+		(layer "F.Cu")
+		(uuid "7761173a-61a0-498a-ba42-e82f42265ff2")
+		(at 95.5 58)
+		(property "Reference" "H1"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6c674783-abff-4967-b392-3eb8d24b375f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ToolHole"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bd55b045-717c-44d7-adc1-fb908eae4244")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef41d698-d908-41b4-9265-63e5dce598f4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3c50d792-1ca1-4a17-a3a0-ff1a302fddfc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 0.5 0.5)
+			(drill 0.5)
+			(layers "*.Cu" "*.Mask")
+			(uuid "1f085a75-47d7-4f47-934f-f1fb7c0a4df1")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "ToolHole_NPTH_0.5mm"
+		(layer "F.Cu")
+		(uuid "7d975ff7-1b13-43a8-a15d-3429e43e69e4")
+		(at 95.5 83.3)
+		(property "Reference" "H7"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0a66a7e1-3c67-4e5a-bd34-2bc2cf74516e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ToolHole"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cea58e43-d213-4478-9a4b-b1566b53009c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b4fcea1c-9a4f-4fa7-8748-4d50679b89c9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f806c2c8-b5a5-435d-bc87-eb76bc226550")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 0.5 0.5)
+			(drill 0.5)
+			(layers "*.Cu" "*.Mask")
+			(uuid "f8c57487-49eb-48a5-bcc4-e156129f7cf9")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "ToolHole_NPTH_0.5mm"
+		(layer "F.Cu")
+		(uuid "c618a881-0e40-40b9-8bd9-452357e5257e")
+		(at 117.5 83.3)
+		(property "Reference" "H8"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9f7ef92b-d710-434c-a14a-8ce3cf28248a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ToolHole"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "582b20a3-556e-4a9f-84b7-1c88049cf927")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5827be8e-32ee-4cd8-8001-ebc329b25836")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f7b3d989-fac3-4b92-b781-acad00c8cf91")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 0.5 0.5)
+			(drill 0.5)
+			(layers "*.Cu" "*.Mask")
+			(uuid "0bec7268-a950-4f11-b0b1-3371adcfd265")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "ToolHole_NPTH_0.5mm"
+		(layer "F.Cu")
+		(uuid "ce9a1a9f-8439-4abb-96a9-5ae3b1a27beb")
+		(at 161.5 58)
+		(property "Reference" "H4"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b7eb5f09-43d0-40c8-8f12-f58022a144cf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ToolHole"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f097107-5336-4e71-a7bc-ec6ea3b47b3e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ada5084b-6fd4-4184-984e-0fb194f69332")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e470f6fc-fb0a-46ad-bee9-4942d73b425e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 0.5 0.5)
+			(drill 0.5)
+			(layers "*.Cu" "*.Mask")
+			(uuid "c0097a61-3f1b-4342-a79a-aecd58b78c43")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "ToolHole_NPTH_0.5mm"
+		(layer "F.Cu")
+		(uuid "d40805de-db1b-4bed-8e0d-59167a012d87")
+		(at 139.5 83.3)
+		(property "Reference" "H9"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2e101cc2-e7f2-4aa3-99c0-d0d1a2a09478")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ToolHole"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d6353394-fccd-4b2f-8084-3a2971c6a291")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "404440bc-7046-420c-9eee-cda69cbf39ee")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b9ac380-b064-4829-af61-fc3f61e28448")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 0.5 0.5)
+			(drill 0.5)
+			(layers "*.Cu" "*.Mask")
+			(uuid "07e7c662-e150-40e9-90cb-84a3bd933aed")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "ToolHole_NPTH_0.5mm"
+		(layer "F.Cu")
+		(uuid "eb69a3ed-b4d8-4f20-8d04-e45e1d4f9668")
+		(at 117.5 58)
+		(property "Reference" "H2"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "424fb099-57e2-4f20-80e6-24dc99c73492")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ToolHole"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "17de43d3-dd16-4f16-9daa-6e487a988db1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "acdd79ac-397c-4b5d-af0d-3ae9bcf2616c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2f629f22-f025-4e81-9337-3f24249d4177")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 0.5 0.5)
+			(drill 0.5)
+			(layers "*.Cu" "*.Mask")
+			(uuid "0c0673d4-e8e0-4e3a-9658-80f47e4d67c0")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "ToolHole_NPTH_0.5mm"
+		(layer "F.Cu")
+		(uuid "fce76c1d-0ed8-4450-aa87-8c5e397718b8")
+		(at 161.5 83.3)
+		(property "Reference" "H10"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "277496d2-9bdd-49ec-b752-ada7ffc6832e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ToolHole"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "329be9cd-5225-4198-9e9d-61d9d44b1479")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f4cf5396-5ad2-4585-8996-fba707516273")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "88e7cfc0-e7b6-44ba-944c-5c2709fa7d9d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 0.5 0.5)
+			(drill 0.5)
+			(layers "*.Cu" "*.Mask")
+			(uuid "95c83bcc-c8be-4ab0-85b5-1d44c51eb7ea")
 		)
 		(embedded_fonts no)
 	)
@@ -5856,6 +5856,54 @@
 				(xy 186.678101 125.160987) (xy 186.75 125.118911) (xy 187.875001 127.067469)
 			)
 		)
+	)
+	(group "pot hole"
+		(uuid "213920a7-e1c6-4912-8045-67b14be1df35")
+		(members "7761173a-61a0-498a-ba42-e82f42265ff2" "82fdf4bb-b4f7-4e6f-8a25-0eb16edb7ce5")
+	)
+	(group "pot hole"
+		(uuid "2a2002cb-e3c2-46bf-bf1b-ff418238de94")
+		(members "cb16f614-5fe2-4ba8-a55e-fcfd569d5de0" "ce9a1a9f-8439-4abb-96a9-5ae3b1a27beb")
+	)
+	(group "pot hole"
+		(uuid "38c1ba8d-c414-47fd-975f-ffc840cd8efa")
+		(members "7d975ff7-1b13-43a8-a15d-3429e43e69e4" "8cf0122e-ad38-4b8c-b91b-fe52cf75e775")
+	)
+	(group "pot hole"
+		(uuid "3ba06cd8-e0c2-4a32-907c-144ca5f38d4b")
+		(members "91788506-092e-44cf-b581-7fbbf27e9550" "eb69a3ed-b4d8-4f20-8d04-e45e1d4f9668")
+	)
+	(group "pot hole"
+		(uuid "5c40d524-5fac-4309-aec3-e7e9485e0f32")
+		(members "39dbae20-1762-4cfe-bd43-6ca713c20dec" "d40805de-db1b-4bed-8e0d-59167a012d87")
+	)
+	(group "pot hole"
+		(uuid "7ea9ef09-616f-4702-96e7-9d5b385c29d3")
+		(members "a0b9867d-5748-4872-85b0-16cafcdceed5" "c618a881-0e40-40b9-8bd9-452357e5257e")
+	)
+	(group "pot hole"
+		(uuid "a21a5b78-503e-4734-9f4d-7e62a61085b6")
+		(members "52714c3a-2ec3-426e-a5f6-dc2396f78614" "91483a9b-b1b7-46f0-b847-b390383ebff4")
+	)
+	(group "pot hole"
+		(uuid "a73fe63a-9b06-4472-8d00-cc2235a68dc9")
+		(members "0b13a694-92b0-4fdd-93a0-5c31c91a52a2" "45bbf767-972b-44ff-803f-3c0f8ba71c12")
+	)
+	(group "pot hole"
+		(uuid "bef4c605-cd87-48cc-9fd5-6e9603664292")
+		(members "021df627-d438-4a57-b2f2-d294536e7ffc" "08f8b452-75a8-4236-83c3-691572806e8f")
+	)
+	(group "pot hole"
+		(uuid "df8258e9-29fe-4350-a628-df0e0ab6c075")
+		(members "35eda7e1-2705-4adf-893d-a3d1e54867a0" "d0884ae7-7f02-47b1-8a55-ef0f6bb34b42")
+	)
+	(group "pot hole"
+		(uuid "e7bf12e0-087c-4627-bdb3-dd73b4589aba")
+		(members "3924a5f9-9c96-4b35-b04e-00fe81e7c8e0" "403156c4-07e8-40df-83d8-cfbb63bf8a1a")
+	)
+	(group "pot hole"
+		(uuid "fbc169a9-476b-4335-ac3e-654d77e0211a")
+		(members "008edaba-ce37-4571-a7c8-fea30db4a780" "fce76c1d-0ed8-4450-aa87-8c5e397718b8")
 	)
 	(group ""
 		(uuid "2c7f8cf1-1811-4a1a-ad5a-a4d86d057304")

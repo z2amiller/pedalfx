@@ -24,9 +24,9 @@
   (condition "A.insideArea('BACKPACK_KEEPOUT') && A.hasComponentClass('Tall')")
   (constraint disallow footprint))
 # --- pedalfx fleet rules v1 end ---
-# Faceplates: the drilled tool hole beside each routed pot hole (_build/tool_holes_1590xx.py) keeps 0.5 mm of FR-4 to
-# the routed edge. KiCad measures no hole-to-Edge.Cuts distance without this rule, and JLC gives no NPTH-to-routed-edge
-# minimum, so it is JLC's 0.45 mm pad hole-to-hole spacing rounded up (faceplate.TOOL_HOLE_WEB).
+# Faceplates: the drilled tool hole beside each routed pot hole (pedalfx template/_build/tool_holes.py) keeps
+# 0.5 mm of FR-4 to the routed edge. KiCad measures no hole-to-Edge.Cuts distance without this rule, and
+# JLC gives no NPTH-to-routed-edge minimum, so it is JLC's 0.45 mm pad hole-to-hole spacing rounded up.
 (rule "faceplate: tool hole web to a routed edge"
   (condition "A.Pad_Type == 'NPTH, mechanical' && B.Layer == 'Edge.Cuts'")
   (constraint physical_hole_clearance (min 0.5mm)))

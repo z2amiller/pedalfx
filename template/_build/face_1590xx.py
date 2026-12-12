@@ -7,8 +7,8 @@ usage: face_1590xx.py BOARD OUT_DIR NAME --title TEXT [--supply TEXT] [--frame R
 Spec: ~/Claude/docs/superpowers/specs/2026-11-21-revolver-faceplate-design.md. Starts from the 1590XX faceplate
 template (pedalfx/template/1950XXFacePlate) and, from the board's own parts:
 - drills a hole (Edge.Cuts r 4.0) on every 16MM_B.MOUNT pot shaft (the drills follow the pots, Andy's 1590XX rule),
-  rows 1-3, a quarter-turned pot included, and a 0.5 mm NPTH beside each under the knob (tool_holes_1590xx.py), so
-  the NPTH drill file is not empty;
+  rows 1-3, a quarter-turned pot included, and a 0.5 mm NPTH beside each under the knob, grouped with it
+  (tool_holes.py), so the NPTH drill file is not empty;
 - labels each pot with its Control field 12.25 mm below the hole, in the template's CONTROL text style. --label
   REF=TEXT replaces a pot's text and --no-label REFS drops its label: fx-IVP names each EQ band once, between its
   Level and Freq knobs, because a row-3 label under its knob prints across the footswitch LEDs. A label that
@@ -43,7 +43,7 @@ import geometry as G  # noqa: E402
 from check_face1590xx import (HOLE_R, LABEL_CLEAR, LED_WINDOW_R, _box_circle_gap, _box_in_poly,  # noqa: E402
                               board_footswitches, board_leds, board_pots, board_unsupported, check_face)
 from fix_face1590xx import NM, is_circle, mm, v  # noqa: E402
-from tool_holes_1590xx import set_tool_holes  # noqa: E402
+from tool_holes import add_tool_holes, remove_tool_holes  # noqa: E402
 
 TEMPLATE_DIR, TEMPLATE = HERE.parent / "1950XXFacePlate", "1950XXFacePlate"
 MIN_CHAR_W = 1.8            # Andy's call to make: 'BOOST GAIN' needs ~1.85 mm to fit 18.5 mm (2026-11-21 ruling)
@@ -344,8 +344,9 @@ def main() -> None:
         if spot not in leds:
             for part in trefoil_parts(board, spot):
                 board.Delete(part)
+    remove_tool_holes(board)                # the template's, grouped with the holes set_holes replaces
     set_holes(board, holes)
-    set_tool_holes(board, holes)
+    add_tool_holes(board, holes)
     narrowed = place_labels(board, labelled, poly_of, holes, leds)
     placed_names = place_row_names(board, names, pots) + place_led_labels(board, led_specs, leds, pots)
     for poly in polys:

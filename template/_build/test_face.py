@@ -429,3 +429,40 @@ def test_dru_holds_the_web(built, tmp_path):
     pcb.write_text(text.replace(fp, fp.replace(f"(at {x} {y})", f"(at {x} {float(y) + 0.1:.4f})", 1)))
     web = [h for h in _hole_violations(pcb, tmp_path) if "tool hole web" in h]      # unfilled copper trips too
     assert len(web) == 1 and "actual 0.4000 mm" in web[0]
+
+
+TEMPLATE_125B = HERE.parent / "125BFacePlate" / "125BFacePlate.kicad_pcb"
+
+
+def _uuid(item):
+    return re.search(r'\(uuid "([^"]+)"\)', item).group(1)
+
+
+def _pot_hole_groups(text):
+    """(tool hole uuids, {pot hole circle uuid: centre}, member sets of the "pot hole" groups)."""
+    from check_face1590xx import _circle
+    items = _items(text)
+    tools = {_uuid(i) for i in _tool_fps(text)}
+    circles = {_uuid(i): _circle(i)[:2] for i in items
+               if i.startswith("(gr_circle") and '(layer "Edge.Cuts")' in i and abs(_circle(i)[2] - faceplate.HOLE_R) < 0.05}
+    groups = [set(re.findall(r'"([0-9a-f-]{36})"', i.split("(members", 1)[1])) for i in items
+              if i.startswith('(group "pot hole"')]
+    return tools, circles, groups
+
+
+@pytest.mark.parametrize("pcb, n", [(TEMPLATE, 12), (TEMPLATE_125B, 6)])
+def test_template_tool_holes_grouped(pcb, n):
+    """Each tool hole shares a "pot hole" group with its circle, so deleting an unused hole in KiCad takes it along."""
+    from check_face1590xx import _check_tool_holes
+    text = pcb.read_text()
+    tools, circles, groups = _pot_hole_groups(text)
+    assert len(tools) == len(circles) == len(groups) == n
+    assert all(len(g) == 2 and len(g & tools) == 1 and len(g & set(circles)) == 1 for g in groups)
+    assert _check_tool_holes(_items(text), list(circles.values())) == []
+    assert '(rule "faceplate: tool hole web to a routed edge"' in pcb.with_suffix(".kicad_dru").read_text()
+
+
+def test_face_tool_holes_grouped(built):
+    tools, circles, groups = _pot_hole_groups(built["text"])
+    assert len(tools) == len(circles) == len(groups) == 10
+    assert all(len(g) == 2 and len(g & tools) == 1 for g in groups)
