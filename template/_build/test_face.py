@@ -370,3 +370,62 @@ def test_footswitches_from_headers():
         assert board_footswitches(REVOLVER.read_text()) == [-38.0, 0.0, 38.0]
     if IVP.exists():
         assert board_footswitches(IVP.read_text()) == [-38.0, 38.0]
+
+
+# --- Tool holes: JLC's audit rejected routed-only faceplates for an empty drill file (2026-12-12, kicad-nx29d) ----
+import re  # noqa: E402
+import shutil  # noqa: E402
+
+KICAD_CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
+
+
+def _tool_fps(text):
+    return [i for i in _items(text) if i.startswith('(footprint "%s"' % faceplate.TOOL_HOLE_FP)]
+
+
+def test_tool_hole_beside_pot_hole():
+    assert faceplate.tool_hole((95.5, 62.75)) == pytest.approx((95.5, 58.0))    # 4.0 hole + 0.5 web + 0.25 radius
+
+
+def test_template_tool_holes():
+    assert len(_tool_fps(TEMPLATE.read_text())) == 12
+    assert [m for m in _template_messages() if "tool hole" in m] == []
+
+
+def test_check_face_wants_tool_holes():
+    from check_face1590xx import check_face
+    text = TEMPLATE.read_text()
+    msgs = check_face(text.replace("\n\t" + _tool_fps(text)[0], ""), faceplate.TEMPLATE_HOLES, faceplate.LED_FACE)
+    assert len([m for m in msgs if m.startswith("tool hole missing")]) == 1
+
+
+def test_face_npth_drill_file(built, tmp_path):
+    """The point of it all: the NPTH Excellon file JLC reads has one hit per pot hole."""
+    run = subprocess.run([KICAD_CLI, "pcb", "export", "drill", "--format", "excellon", "--excellon-separate-th",
+                          "--output", str(tmp_path) + "/", str(built["out"] / "face-Revolver.kicad_pcb")],
+                         capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr
+    npth = next(tmp_path.glob("*-NPTH.drl")).read_text().splitlines()
+    assert [ln for ln in npth if ln.startswith("T1C")] == ["T1C0.500"]
+    assert len([ln for ln in npth if ln.startswith("X")]) == 10
+
+
+def _hole_violations(pcb: Path, tmp: Path) -> list:
+    rpt = tmp / (pcb.stem + "-drc.rpt")
+    subprocess.run([KICAD_CLI, "pcb", "drc", "--severity-error", "--output", str(rpt), str(pcb)],
+                   capture_output=True, text=True)
+    return [ln for ln in rpt.read_text().splitlines() if ln.startswith("[hole_clearance]")]
+
+
+def test_dru_holds_the_web(built, tmp_path):
+    """KiCad measures no hole-to-Edge.Cuts distance without the template's rule; 0.1 mm closer must fail DRC."""
+    assert _hole_violations(built["out"] / "face-Revolver.kicad_pcb", tmp_path) == []
+    copy = tmp_path / "face-Revolver"
+    shutil.copytree(built["out"], copy)
+    pcb = copy / "face-Revolver.kicad_pcb"
+    text = pcb.read_text()
+    fp = _tool_fps(text)[0]
+    x, y = re.search(r"\(at (-?[\d.]+) (-?[\d.]+)\)", fp).groups()
+    pcb.write_text(text.replace(fp, fp.replace(f"(at {x} {y})", f"(at {x} {float(y) + 0.1:.4f})", 1)))
+    web = [h for h in _hole_violations(pcb, tmp_path) if "tool hole web" in h]      # unfilled copper trips too
+    assert len(web) == 1 and "actual 0.4000 mm" in web[0]

@@ -16,6 +16,12 @@ MARGIN_X, MARGIN_TOP, MARGIN_BOTTOM = 10.0, 8.75, 4.0
 FRAME_R, FRAME_W = 2.0, 0.5
 TREFOIL_SRC = (110.0, 127.75)           # the template's one glow-through LED trefoil
 POT_HOLE, SWITCH_HOLE, LED_HOLE = 8.2, 12.4, 5.2
+HOLE_R = 4.0                            # the faceplate's own pot hole, a routed Edge.Cuts circle
+# One drilled hole beside each pot hole, under the knob and its nut. A faceplate whose holes are all routed has
+# empty Excellon files, and JLC's audit rejected face-Revolver and face-IVP for a missing drill layer (2026-12-12).
+TOOL_HOLE_D = 0.5                       # JLC's minimum non-plated hole
+TOOL_HOLE_WEB = 0.5                     # FR-4 left to the routed edge: JLC's 0.45 mm pad hole spacing, rounded up
+TOOL_HOLE_FP = "ToolHole_NPTH_0.5mm"
 # Side C (jacks and DC) of L7's Tayda file, as copied by ~/Claude/meridian-v3-placement/panel_v3.py
 SIDE_C = ['C\t12.8\t-5.5\t-38.0', 'C\t12.8\t-5.5\t38.0',
           'C\t0\t-9.3\t5.0\t2.9\t5.0', 'C\t0\t-9.3\t-5.0\t-9.3\t5.0', 'C\t0\t2.9\t-5.0\t2.9\t5.0', 'C\t0\t-9.3\t-5.0\t2.9\t-5.0']
@@ -23,6 +29,11 @@ SIDE_C = ['C\t12.8\t-5.5\t-38.0', 'C\t12.8\t-5.5\t38.0',
 
 def face_x(board_x: float) -> float:
     return round(FACE_MIRROR - board_x, 4)
+
+
+def tool_hole(hole: tuple) -> tuple:
+    """The drilled tool hole's centre: due north of a pot hole's face (x, y), TOOL_HOLE_WEB clear of its edge."""
+    return (hole[0], round(hole[1] - (HOLE_R + TOOL_HOLE_WEB + TOOL_HOLE_D / 2), 6))     # to the nm: DRC holds the web exactly
 
 
 def board_to_tayda(x: float, y: float) -> tuple:

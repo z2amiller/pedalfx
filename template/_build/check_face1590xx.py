@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Check a 1590XX faceplate (.kicad_pcb text) against faceplate.py: pot holes, the glow-through LED trefoils, no
-125B leftovers on the guide layers, a current copper fill and, for a built faceplate, its labels and frames.
+"""Check a 1590XX faceplate (.kicad_pcb text) against faceplate.py: pot holes and the drilled tool hole beside each,
+the glow-through LED trefoils, no 125B leftovers on the guide layers, a current copper fill and, for a built
+faceplate, its labels and frames.
 Stdlib only.
 
 usage: check_face1590xx.py FACEPLATE.kicad_pcb            (template positions)   exit 1 on any failure
@@ -16,7 +17,7 @@ import faceplate as F  # noqa: E402
 import geometry as G  # noqa: E402
 from check_full1590xx import _items  # noqa: E402
 
-HOLE_R, TOL = 4.0, 0.01
+HOLE_R, TOL = F.HOLE_R, 0.01
 _XY = re.compile(r'\((?:xy|start|end|center|mid|at) (-?[\d.]+) (-?[\d.]+)')
 
 
@@ -68,6 +69,7 @@ def check_face(text, holes, leds, labels=None, frames=None, names=None):
     for f in found:
         if not any(_near(h, f, TOL) for h in holes):
             msgs.append(f"hole at ({f[0]:.2f}, {f[1]:.2f}) is not a planned hole")
+    msgs += _check_tool_holes(items, holes)
 
     keepouts = [_centroid(_pts(i.split("(filled_polygon")[0])) for i in items
                 if i.startswith("(zone") and "(keepout" in i and _layer(i) == "F.Cu"]
@@ -108,6 +110,26 @@ def check_face(text, holes, leds, labels=None, frames=None, names=None):
 
 LABEL_CLEAR = 0.75
 LED_WINDOW_R = 3.5                       # the B.Mask window behind each glow-through trefoil
+
+
+def _check_tool_holes(items, holes):
+    """One TOOL_HOLE_D NPTH at faceplate.tool_hole() of every pot hole, and no other tool hole."""
+    tools = []
+    for i in items:
+        if i.startswith('(footprint "%s"' % F.TOOL_HOLE_FP):
+            at = re.search(r'\(at (-?[\d.]+) (-?[\d.]+)', i)
+            drill = re.search(r'\(pad "[^"]*" np_thru_hole circle.*?\(drill ([\d.]+)\)', i, re.S)
+            tools.append(((float(at.group(1)), float(at.group(2))), float(drill.group(1)) if drill else None))
+    msgs = []
+    for h in holes:
+        if not any(_near(F.tool_hole(h), p, TOL) for p, _d in tools):
+            msgs.append(f"tool hole missing beside the hole at ({h[0]:.2f}, {h[1]:.2f})")
+    for p, d in tools:
+        if not any(_near(F.tool_hole(h), p, TOL) for h in holes):
+            msgs.append(f"tool hole at ({p[0]:.2f}, {p[1]:.2f}) is beside no planned hole")
+        if d is None or abs(d - F.TOOL_HOLE_D) > 1e-6:
+            msgs.append(f"tool hole at ({p[0]:.2f}, {p[1]:.2f}) is not a {F.TOOL_HOLE_D} mm NPTH")
+    return msgs
 
 
 def board_pots(board_text):
