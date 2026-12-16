@@ -45,7 +45,9 @@ it hides nothing.
    listed there.
 1. Compare design-rule reports on copies of the boards, before and after:
    `drc --save`, then `drc --baseline`.
-1. `pedal-fleet apply --templates`, then `--boards`, with KiCad closed.
+1. Give a board the new kit when it is next changed: `pedal-fleet apply <board>`
+   with KiCad closed, then `drc`. Ask before `--templates` or `--boards`, which
+   edit every project at once.
 
 ## Checklist: a new template type
 
