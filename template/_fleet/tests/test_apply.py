@@ -78,7 +78,7 @@ def test_check_reports_drift_then_clean(board, kit):
 
 def test_check_flags_old_block_and_weak_board_gitignore(board, kit):
     applymod.apply_project(board, kit, applymod.ApplyOptions(commands=[]))
-    board.rules.write_text(board.rules.read_text().replace("v1 begin", "v0 begin").replace("v1 end", "v0 end"))
+    board.rules.write_text(board.rules.read_text().replace(f"rules v{kit.version} ", "rules v0 "))
     (board.dir / ".gitignore").write_text("only-this\n")
     result = applymod.check_project(board, kit, commands=[])
     assert any("fleet block differs" in d for d in result.drift)

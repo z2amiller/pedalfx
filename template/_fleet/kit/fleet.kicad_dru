@@ -1,5 +1,5 @@
 (version 1)
-# --- pedalfx fleet rules v1 begin (managed by pedal-fleet; edit the kit, not this block) ---
+# --- pedalfx fleet rules v2 begin (managed by pedal-fleet; edit the kit, not this block) ---
 (rule "fleet: pot and jack silk may cross the edge, mask, copper and other silk"
   (condition "A.hasComponentClass('Pot') || A.hasComponentClass('Jack') || B.hasComponentClass('Pot') || B.hasComponentClass('Jack')")
   (constraint silk_clearance (min -1mm))
@@ -23,4 +23,4 @@
 (rule "fleet: no tall parts under a backpack"
   (condition "A.insideArea('BACKPACK_KEEPOUT') && A.hasComponentClass('Tall')")
   (constraint disallow footprint))
-# --- pedalfx fleet rules v1 end ---
+# --- pedalfx fleet rules v2 end ---

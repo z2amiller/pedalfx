@@ -3,14 +3,49 @@
 Everything in this directory is stamped into every template and board by
 `pedal-fleet apply`. Edit here, never in a template.
 
-| file                   | goes to                                                                                 | what it does                                                                                                                                                                                                                                                                                                                                                                                    |
-| ---------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fleet.kicad_dru`      | `<project>.kicad_dru`, between the `# --- pedalfx fleet rules vN begin/end ---` markers | pot and jack silkscreen may cross the board edge, mask, copper and other silk; pot pads may sit 0.2 mm apart; jack courtyards may overlap each other; reference and value fields must be at least 0.8 mm high and 0.15 mm thick on silk; pot text at 0.75 mm is tolerated; `Tall` parts are disallowed inside a `BACKPACK_KEEPOUT` rule area                                                    |
-| `design_settings.json` | `<project>.kicad_pro`                                                                   | silk defaults 0.8 × 0.8 × 0.15 mm with 0.15 mm lines, fab 0.8 × 0.8 × 0.15 mm, "apply board defaults to footprint fields" on (so placed footprints' references and values take these sizes; footprint text and freeform text keep their own), component classes `Pot` (RV\*), `Jack` (J\*), `Switch` (SW\*), `Tall` (pot, switch, Neutrik, 3PDT, radial electrolytic and pin-socket footprints) |
-| `gitignore`            | `.gitignore` in every template (boards only when they have none)                        | KiCad's ignore set; KiCad also honours it when instantiating a template, so backups and caches never copy                                                                                                                                                                                                                                                                                       |
+| file                   | goes to                                                                                 | what it does                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ---------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fleet.kicad_dru`      | `<project>.kicad_dru`, between the `# --- pedalfx fleet rules vN begin/end ---` markers | pot and jack silkscreen may cross the board edge, mask, copper and other silk; pot pads may sit 0.2 mm apart; jack courtyards may overlap each other; reference and value fields must be at least 0.8 mm high and 0.15 mm thick on silk; pot text at 0.75 mm is tolerated; `Tall` parts are disallowed inside a `BACKPACK_KEEPOUT` rule area                                                                                            |
+| `design_settings.json` | `<project>.kicad_pro`                                                                   | silk defaults 0.8 × 0.8 × 0.15 mm with 0.15 mm lines, fab 0.8 × 0.8 × 0.15 mm, "apply board defaults to footprint fields" on (so placed footprints' references and values take these sizes; footprint text and freeform text keep their own), component classes `Pot` (RV\*), `Jack` (audio and DC jacks, by footprint: see below), `Switch` (SW\*), `Tall` (pot, switch, Neutrik, 3PDT, radial electrolytic and pin-socket footprints) |
+| `gitignore`            | `.gitignore` in every template (boards only when they have none)                        | KiCad's ignore set; KiCad also honours it when instantiating a template, so backups and caches never copy                                                                                                                                                                                                                                                                                                                               |
 
 Rules written by hand in a board's `.kicad_dru` **outside** the markers are kept
 and, because later rules win, override the fleet block.
+
+## Class `Jack`
+
+`Jack` covers audio and DC jacks only. Its rules hide two kinds of report: two
+jacks whose courtyards overlap (J102 and J104 nest on the 125B templates), and
+silk problems around a jack. Headers, JST plugs, USB-C, RJ45 and RF connectors
+stay out of it, so a header placed inside a jack is reported. Kit v1 gave the
+class to every `J*` reference and hid exactly that (kicad-v2mnf).
+
+| jack                    | footprint                                                              |
+| ----------------------- | ---------------------------------------------------------------------- |
+| Neutrik NMJ6HCD2        | `Effects_Footprints:Neutrik_NMJ6HCD2`                                  |
+| the same, KiCad library | `Connector_Audio:Jack_6.35mm_Neutrik_NMJ6HCD2_Horizontal`              |
+| Neutrik NYS215          | `Audio_Module:NYS215`                                                  |
+| Tayda PJ-602B 6.35 mm   | `ProPrj_125B Jacks Simple_2025-04-26:JACK 6.35 STEREO (PJ-602B) TAYDA` |
+| Wuerth 6941xx DC barrel | `Connector_BarrelJack:BarrelJack_Wuerth_6941xx301002`                  |
+| Tayda A-4118 DC barrel  | `ProPrj_125B Jacks Simple_2025-04-26:TAYDA 2.1MM A-4118`               |
+
+These are all the jacks on the fleet's boards as of 2026-12-15. A new one needs
+its own assignment in `design_settings.json` and an entry in `JACKS` in
+`tests/test_integration_kicad.py`. The name must match the board file, library
+nickname included. A jack that is missing here only brings its own reports back;
+it hides nothing.
+
+## Changing the kit
+
+1. Edit the rules or settings here, with a test that fails first.
+1. Raise `vN` in both markers of `fleet.kicad_dru`, and in `tests/test_kit.py`.
+1. When you drop or rewrite a class assignment, move the old one to
+   `retired_assignments` in `design_settings.json`. `apply` keeps assignments it
+   doesn't know, because a board may have its own, so it removes only the ones
+   listed there.
+1. Compare design-rule reports on copies of the boards, before and after:
+   `drc --save`, then `drc --baseline`.
+1. `pedal-fleet apply --templates`, then `--boards`, with KiCad closed.
 
 ## Checklist: a new template type
 

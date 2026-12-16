@@ -52,3 +52,20 @@ def write_project(directory: Path, name: str, pro: dict = None, kind: str = "boa
         (directory / "meta").mkdir(exist_ok=True)
         (directory / "meta" / "info.html").write_text("<html><head><title>t</title></head><body>t</body></html>")
     return Project((directory / f"{name}.kicad_pro").resolve(), kind)
+
+
+def footprint_block(fpid: str, ref: str, x: float, y: float, courtyard=(-2.0, -2.0, 2.0, 2.0)) -> str:
+    """A bare board footprint: an ID, a reference and a courtyard (left, top, right, bottom from its origin)."""
+    left, top, right, bottom = courtyard
+    return (f'\t(footprint "{fpid}"\n\t\t(layer "F.Cu")\n\t\t(at {x} {y})\n'
+            f'\t\t(property "Reference" "{ref}" (at 0 0 0) (layer "F.Fab")'
+            ' (effects (font (size 0.8 0.8) (thickness 0.15))))\n'
+            f'\t\t(fp_rect (start {left} {top}) (end {right} {bottom})'
+            ' (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))\n\t)\n')
+
+
+def add_footprints(pcb: Path, *blocks: str) -> None:
+    """Append footprints to a board file, inside its closing bracket."""
+    board = pcb.read_text(encoding="utf-8").rstrip()
+    assert board.endswith(")")
+    pcb.write_text(board[:-1] + "".join(blocks) + ")\n", encoding="utf-8")

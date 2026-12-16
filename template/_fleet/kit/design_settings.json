@@ -18,7 +18,12 @@
   "component_class_settings": {
     "assignments": [
       {"component_class": "Pot", "conditions_operator": "ALL", "conditions": {"REFERENCE": {"primary": "RV*"}}},
-      {"component_class": "Jack", "conditions_operator": "ALL", "conditions": {"REFERENCE": {"primary": "J*"}}},
+      {"component_class": "Jack", "conditions_operator": "ALL", "conditions": {"FOOTPRINT": {"primary": "Effects_Footprints:Neutrik_NMJ6HCD2"}}},
+      {"component_class": "Jack", "conditions_operator": "ALL", "conditions": {"FOOTPRINT": {"primary": "Connector_Audio:Jack_6.35mm_Neutrik_NMJ6HCD2_Horizontal"}}},
+      {"component_class": "Jack", "conditions_operator": "ALL", "conditions": {"FOOTPRINT": {"primary": "Audio_Module:NYS215"}}},
+      {"component_class": "Jack", "conditions_operator": "ALL", "conditions": {"FOOTPRINT": {"primary": "ProPrj_125B Jacks Simple_2025-04-26:JACK 6.35 STEREO (PJ-602B) TAYDA"}}},
+      {"component_class": "Jack", "conditions_operator": "ALL", "conditions": {"FOOTPRINT": {"primary": "Connector_BarrelJack:BarrelJack_Wuerth_6941xx301002"}}},
+      {"component_class": "Jack", "conditions_operator": "ALL", "conditions": {"FOOTPRINT": {"primary": "ProPrj_125B Jacks Simple_2025-04-26:TAYDA 2.1MM A-4118"}}},
       {"component_class": "Switch", "conditions_operator": "ALL", "conditions": {"REFERENCE": {"primary": "SW*"}}},
       {"component_class": "Tall", "conditions_operator": "ALL", "conditions": {"FOOTPRINT": {"primary": "_MB_potentiometers:*"}}},
       {"component_class": "Tall", "conditions_operator": "ALL", "conditions": {"FOOTPRINT": {"primary": "_MB_switches:*"}}},
@@ -26,6 +31,9 @@
       {"component_class": "Tall", "conditions_operator": "ALL", "conditions": {"FOOTPRINT": {"primary": "Effects_Footprints:Alpha_3PDT"}}},
       {"component_class": "Tall", "conditions_operator": "ALL", "conditions": {"FOOTPRINT": {"primary": "Capacitor_THT:CP_Radial_*"}}},
       {"component_class": "Tall", "conditions_operator": "ALL", "conditions": {"FOOTPRINT": {"primary": "Connector_PinSocket_2.54mm:*"}}}
+    ],
+    "retired_assignments": [
+      {"component_class": "Jack", "conditions_operator": "ALL", "conditions": {"REFERENCE": {"primary": "J*"}}}
     ]
   }
 }

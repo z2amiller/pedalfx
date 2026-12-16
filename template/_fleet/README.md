@@ -25,11 +25,12 @@ Targets are project directories or `.kicad_pro` files, or `--templates`,
 `apply` refuses to run while any KiCad process is running (`--force` overrides
 that, but never a project whose lock file exists), patches
 `board.design_settings.defaults` and `component_class_settings` in the project
-file, splices the fleet block into `<name>.kicad_dru` (rules outside the markers
-are kept and win), and writes `.gitignore` (always for templates, only when
-missing for boards). `--prune-exclusions` drops DRC exclusions the kit makes
-redundant. `--validate` runs a probe rule through kicad-cli, because kicad-cli
-ignores an unparsable rules file silently.
+file, removes the class assignments the kit has retired, splices the fleet block
+into `<name>.kicad_dru` (rules outside the markers are kept and win), and writes
+`.gitignore` (always for templates, only when missing for boards).
+`--prune-exclusions` drops DRC exclusions the kit makes redundant. `--validate`
+runs a probe rule through kicad-cli, because kicad-cli ignores an unparsable
+rules file silently.
 
 Tests: `uv run pytest -q` (kicad-cli integration tests skip when it is not
 installed).

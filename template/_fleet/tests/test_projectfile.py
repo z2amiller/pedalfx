@@ -57,6 +57,35 @@ def test_merge_updates_a_kit_assignment_that_drifted(kit):
     assert pots == [{"component_class": "Pot", "conditions_operator": "ALL", "conditions": {"REFERENCE": {"primary": "RV*"}}}]
 
 
+def stamped_by_kit_v1():
+    """A board that carries kit v1's jack assignment, next to a Tall part of its own (as fx-IVP does)."""
+    pro = copy.deepcopy(MINIMAL_PRO)
+    own = {"component_class": "Tall", "conditions_operator": "ALL",
+           "conditions": {"FOOTPRINT": {"primary": "fx-IVP:Xicon_42TM"}}}
+    jacks_by_reference = {"component_class": "Jack", "conditions_operator": "ALL",
+                          "conditions": {"REFERENCE": {"primary": "J*"}}}
+    pro["component_class_settings"]["assignments"] += [own, jacks_by_reference]
+    return pro, own, jacks_by_reference
+
+
+def test_merge_withdraws_an_assignment_the_kit_retired(kit):
+    pro, own, jacks_by_reference = stamped_by_kit_v1()
+    assert projectfile.merge_fragment(pro, kit.fragment) is True
+    settings = pro["component_class_settings"]
+    assert jacks_by_reference not in settings["assignments"]
+    assert own in settings["assignments"]                       # same class as a kit one, but the board's own
+    assert set(settings) == {"assignments", "meta", "sheet_component_classes"}   # KiCad's keys only
+
+
+def test_drift_reports_an_assignment_the_kit_retired(kit):
+    pro, _, _ = stamped_by_kit_v1()
+    projectfile.merge_fragment(pro, kit.fragment)
+    assert projectfile.drift(pro, kit.fragment) == []
+    pro["component_class_settings"]["assignments"].append(
+        {"component_class": "Jack", "conditions_operator": "ALL", "conditions": {"REFERENCE": {"primary": "J*"}}})
+    assert projectfile.drift(pro, kit.fragment) == ['component class Jack {"REFERENCE": {"primary": "J*"}}: retired by the kit']
+
+
 def test_drift_lists_every_difference(kit):
     pro = copy.deepcopy(MINIMAL_PRO)
     problems = projectfile.drift(pro, kit.fragment)

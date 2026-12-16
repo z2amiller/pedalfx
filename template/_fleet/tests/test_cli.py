@@ -26,11 +26,11 @@ def test_apply_then_check_clean(tmp_path, capsys):
     assert code == 0 and "ok" in out
 
 
-def test_apply_dry_run_shows_diff_and_writes_nothing(tmp_path, capsys):
+def test_apply_dry_run_shows_diff_and_writes_nothing(tmp_path, capsys, kit):
     p = write_project(tmp_path / "fx-A", "fx-A")
     code, out = run(["apply", str(p.dir), "--dry-run", "--no-process-check"], capsys)
     assert code == 0 and "would write" in out and '+        "silk_text_size_h": 0.8' in out
-    assert "fleet rules v1 begin" in out
+    assert f"fleet rules v{kit.version} begin" in out
     assert not p.rules.exists()
 
 
@@ -48,7 +48,7 @@ def test_no_targets_is_an_error():
     assert exc.value.code == 2
 
 
-def test_apply_commit_makes_one_commit_per_repo(tmp_path, capsys):
+def test_apply_commit_makes_one_commit_per_repo(tmp_path, capsys, kit):
     repo = tmp_path / "fx-A"
     write_project(repo, "fx-A")
     subprocess.run(["git", "init", "-q", str(repo)], check=True)
@@ -59,15 +59,15 @@ def test_apply_commit_makes_one_commit_per_repo(tmp_path, capsys):
     code, out = run(["apply", str(repo), "--commit", "--no-process-check"], capsys)
     assert code == 0 and "committed" in out
     log = subprocess.run(["git", "-C", str(repo), "log", "--oneline"], capture_output=True, text=True).stdout
-    assert "pedal-fleet: apply fleet kit v1" in log
+    assert f"pedal-fleet: apply fleet kit v{kit.version}" in log
 
 
-def test_new_template_verb(tmp_path, capsys):
+def test_new_template_verb(tmp_path, capsys, kit):
     src = write_project(tmp_path / "fx-Src", "fx-Src")
     root = tmp_path / "template"
     code, out = run(["new-template", "Neat", "--from", str(src.dir), "--title", "Neat", "--description", "d",
                      "--templates-root", str(root), "--no-process-check"], capsys)
-    assert code == 0 and "kit v1 applied" in out
+    assert code == 0 and f"kit v{kit.version} applied" in out
     assert (root / "Neat" / "fx-Src.kicad_dru").exists() and (root / "Neat" / ".gitignore").exists()
 
 
@@ -95,13 +95,13 @@ def test_apply_commit_picks_up_an_earlier_uncommitted_apply(tmp_path, capsys):
     assert status.strip() == ""
 
 
-def test_clone_verb(tmp_path, capsys):
+def test_clone_verb(tmp_path, capsys, kit):
     from tests.test_clone import make_source
     src = make_source(tmp_path)
     dest = tmp_path / "out" / "fx-New"
     code, out = run(["clone", "fx-New", "--from", str(src.dir), "--dest", str(dest), "--status", "wip",
                      "--no-git", "--no-verify", "--no-process-check"], capsys)
-    assert code == 0 and "cloned fx-Src" in out and "kit v1 applied" in out and "rename not verified" in out
+    assert code == 0 and "cloned fx-Src" in out and f"kit v{kit.version} applied" in out and "rename not verified" in out
     assert "still mentions" not in out
     assert (dest / "fx-New.kicad_dru").exists() and not (dest / ".git").exists()
     assert '(project "fx-New"' in (dest / "fx-New.kicad_sch").read_text()

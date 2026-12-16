@@ -53,16 +53,32 @@ def merge_assignments(existing: list, kit_assignments: list) -> bool:
     return changed
 
 
-def merge_fragment(pro: dict, fragment: dict) -> bool:
+def withdraw_assignments(existing: list, retired: list) -> bool:
+    """Drop the assignments an older kit stamped and this one has retired; keep every other entry."""
+    gone = {_assignment_key(a) for a in retired}
+    kept = [a for a in existing if _assignment_key(a) not in gone]
+    changed = len(kept) != len(existing)
+    existing[:] = kept
+    return changed
+
+
+def _split_fragment(fragment: dict) -> tuple:
+    """(what merges key by key, the class assignments the kit stamps, the ones it has retired)."""
     frag = copy.deepcopy(fragment)
-    kit_assignments = frag.get("component_class_settings", {}).pop("assignments", None)
+    classes = frag.get("component_class_settings", {})
+    return frag, classes.pop("assignments", []), classes.pop("retired_assignments", [])
+
+
+def merge_fragment(pro: dict, fragment: dict) -> bool:
+    frag, kit_assignments, retired = _split_fragment(fragment)
     changed = deep_merge(pro, frag)
-    if kit_assignments is not None:
+    if kit_assignments or retired:
         ccs = pro.setdefault("component_class_settings", {})
         for key, value in EMPTY_CLASS_SETTINGS.items():
             if key not in ccs:
                 ccs[key] = copy.deepcopy(value)
                 changed = True
+        changed = withdraw_assignments(ccs["assignments"], retired) or changed
         changed = merge_assignments(ccs["assignments"], kit_assignments) or changed
     return changed
 
@@ -70,8 +86,7 @@ def merge_fragment(pro: dict, fragment: dict) -> bool:
 def drift(pro: dict, fragment: dict) -> list:
     """Human-readable differences between a project and the kit fragment. Empty list means in sync."""
     problems = []
-    frag = copy.deepcopy(fragment)
-    kit_assignments = frag.get("component_class_settings", {}).pop("assignments", [])
+    frag, kit_assignments, retired = _split_fragment(fragment)
 
     def walk(have: dict, want: dict, path: str):
         for key, value in want.items():
@@ -91,6 +106,9 @@ def drift(pro: dict, fragment: dict) -> list:
     for wanted in kit_assignments:
         if _assignment_key(wanted) not in present:
             problems.append(f"component class {wanted['component_class']} {json.dumps(wanted['conditions'])}: missing")
+    for old in retired:
+        if _assignment_key(old) in present:
+            problems.append(f"component class {old['component_class']} {json.dumps(old['conditions'])}: retired by the kit")
     return problems
 
 

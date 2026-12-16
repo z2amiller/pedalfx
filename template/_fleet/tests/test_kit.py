@@ -6,9 +6,9 @@ from pedalfleet.paths import KIT_DIR
 
 def test_real_kit_loads():
     k = kitmod.load_kit(KIT_DIR)
-    assert k.version == 1
-    assert k.rules_block.startswith("# --- pedalfx fleet rules v1 begin")
-    assert k.rules_block.endswith("# --- pedalfx fleet rules v1 end ---\n")
+    assert k.version == 2
+    assert k.rules_block.startswith("# --- pedalfx fleet rules v2 begin")
+    assert k.rules_block.endswith("# --- pedalfx fleet rules v2 end ---\n")
     assert "(version 1)" not in k.rules_block
     assert k.fragment["board"]["design_settings"]["defaults"]["silk_text_size_h"] == 0.8
     classes = {a["component_class"] for a in k.fragment["component_class_settings"]["assignments"]}
