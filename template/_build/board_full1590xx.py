@@ -6,7 +6,7 @@ Rewrites a Full125-derived fx-Full1590XX.kicad_pcb in place:
   with it, and the power cluster takes fx-BlueBlood's layout around the DC jack (clear of the backpack keepout);
 - replaces Edge.Cuts with fx-L7's top and sides plus a straight bottom at y 135, copies fx-L7's User.4 enclosure
   (walls, pillars, bosses, R/L markers; not its leftover 125B dimensions), draws the User.2 hardware guides and the
-  User.3 Tiny footswitch outlines, and titles the board;
+  User.3 Smallfoot outlines at the two free switch positions (J101 carries its own), and titles the board;
 - keeps Full125's GND zone (its settings) reshaped to the new board, and drops the 125B-specific net zones.
 
 usage: python3 board_full1590xx.py PROJECT_DIR BP101_SYMBOL_UUID
@@ -131,14 +131,14 @@ def guides(board):
     text(board, U2, "Enclosure centre (0, 0 Tayda)", cx + 1, cy - 1, 0.8)
     text(board, U2, "2-switch builds use Y -38/+38 only (L7's Tayda template); 3-switch builds add the centre",
          G.OUTLINE_BBOX[0], G.SWITCH_Y + 9, 1.0)
-    for sx in G.SWITCH_X:
-        a = (sx + G.TINY_BOX[0], G.SWITCH_Y + G.TINY_BOX[1])
-        b = (sx + G.TINY_BOX[2], G.SWITCH_Y + G.TINY_BOX[3])
-        rect(board, U3, a, b)
+    for sx in G.SWITCH_X[1:]:                # J101 stands at the first and shows its own
+        pts = [(sx + x, G.SWITCH_Y + y) for x, y in G.TINY_OUTLINE]
+        for a, b in zip(pts, pts[1:] + pts[:1]):
+            line(board, U3, a, b)
         px, py = G.header_pin1(sx)
         for k in range(G.PINS):
             circle(board, U3, (px + G.PITCH * k, py), 0.4)
-    text(board, U3, "Tiny footswitch boards and header pin centres", G.OUTLINE_BBOX[0], G.SWITCH_Y + 11.5, 1.0)
+    text(board, U3, "Smallfoot footswitch boards and header pin centres", G.OUTLINE_BBOX[0], G.SWITCH_Y + 11.5, 1.0)
 
 
 def main():

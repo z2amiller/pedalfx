@@ -26,7 +26,21 @@ def test_guides_complete():
 
 def test_header_pin1():
     # util-TinyFootSwitch: header J4 centre 110.025, switch (B2) 109.8 -> the header sits 0.225 mm EAST of the switch
-    assert geometry.header_pin1(185.5) == pytest.approx((176.835, 133.03))
+    assert geometry.header_pin1(185.5) == pytest.approx((179.375, 133.03))
+    assert geometry.header_pin1(185.5, 8) == pytest.approx((176.835, 133.03))      # the plain sockets of older boards
+
+
+def test_geometry_matches_the_footprint():
+    # the hints drawn at the two free switch positions and the part itself must show the same board
+    import re
+    import kisch
+    mod = (kisch.PEDAL_SYMS.parent / "footprints/Backpack_Pedal.pretty/Footswitch_Smallfoot_v1.kicad_mod").read_text()
+    pads = [tuple(map(float, m)) for m in re.findall(r'\(pad "\d" thru_hole \w+\s*\(at ([-\d.]+) ([-\d.]+)\)', mod)]
+    assert len(pads) == geometry.PINS
+    assert pads[0] == pytest.approx((geometry.header_pin1(0.0)[0], -geometry.TINY_HEADER_DY))
+    ends = {tuple(map(float, m)) for b in re.findall(r'\(fp_line.*?\n\t\)', mod, re.S) if '"User.3"' in b
+            for m in re.findall(r'\((?:start|end) ([-\d.]+) ([-\d.]+)\)', b)}
+    assert ends == set(geometry.TINY_OUTLINE)
 
 
 def test_clearances_numeric():
@@ -57,12 +71,23 @@ def _fp(ref, lib, layer, x, y, rot, pads):
 
 
 def test_header_pin1_west(tmp_path):
-    # pin 1 at the right spot but rotated 270, so the row runs west and pin 1 ends up east of pin 8
-    x, y = geometry.header_pin1(geometry.SWITCH_X[0])
-    pads = [(str(n), 0, 2.54 * (n - 1)) for n in range(1, 9)]
+    # on the switch centre but turned half round, so the row runs west and pin 1 ends up east of pin 6
+    pads = [(str(n), -6.125 + 2.54 * (n - 1), -12.72) for n in range(1, 7)]
     p = tmp_path / "b.kicad_pcb"
-    p.write_text(_board(_fp("J101", "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical", "F.Cu", x, y, 270, pads)))
+    p.write_text(_board(_fp("J101", geometry.FOOTSWITCH, "F.Cu", geometry.SWITCH_X[0], geometry.SWITCH_Y, 180, pads)))
     assert any("J101 pin 1 not west" in m for m in check(p))
+
+
+def test_plain_header_is_not_the_footswitch_part(tmp_path):
+    p = tmp_path / "b.kicad_pcb"
+    p.write_text(_board(_fp("J101", "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical", "F.Cu", 176.835, 133.03, 90,
+                             [(str(n), 0, 2.54 * (n - 1)) for n in range(1, 9)])))
+    assert any("J101 is Connector_PinSocket_2.54mm" in m for m in check(p))
+
+
+def test_committed_template_passes_check():
+    full1590 = HERE.parent / "Full1590XXTemplate"
+    assert check(full1590 / "fx-Full1590XX.kicad_pcb", full1590) == []
 
 
 def test_pillar_ignores_enclosure_outline(tmp_path):
@@ -86,6 +111,7 @@ def test_sheets_bp101(tmp_path):
     assert pins[("BP101", "P4")] == "+9VA"
     assert not {ref for ref, _ in pins} & {"D101", "R101", "L101", "C101"}
     assert f'(uuid "{uuid}")' in (proj / "board_setup.kicad_sch").read_text()
+    assert '(property "Backpack" "TYPE?"' in (proj / "board_setup.kicad_sch").read_text()
     assert '(title "1590XX Full Board Setup")' in (proj / "fx-Full1590XX.kicad_sch").read_text()
 
 
@@ -106,6 +132,7 @@ def test_board_stage_passes_check(tmp_path):
     assert build_board(tmp_path, uuid) == []
     pcb = (tmp_path / PROJECT / f"{PROJECT}.kicad_pcb").read_text()
     assert '(title "1590XX Full Board Setup")' in pcb
+    assert '(property "Backpack" "TYPE?"' in pcb and '(fp_text user "${Backpack}"' in pcb
     assert "125B" not in pcb            # neither Full125's title nor L7's leftover 125B screw dimensions and labels
     out = subprocess.run(["uv", "run", "pedal-fleet", "outline", "--no-process-check", str(tmp_path / PROJECT)],
                          cwd=FLEET, capture_output=True, text=True).stdout

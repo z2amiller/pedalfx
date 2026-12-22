@@ -34,22 +34,25 @@ SWITCH_X = tuple(tayda_to_board(SWITCH_X_TAYDA, y)[0] for y in SWITCH_TAYDA_Y)  
 SWITCH_Y = tayda_to_board(SWITCH_X_TAYDA, 0.0)[1]                                 # 145.75
 LED_Y = tayda_to_board(LED_X_TAYDA, 0.0)[1]                                       # 128.15
 
-# Tiny footswitch board (util-TinyFootSwitch): header J4 row 12.72 mm north of the switch centre (B2), header centre
-# 0.225 mm EAST of it (J4 centre 110.025, B2 109.8). Both boards run JACK_IN..JACK_OUT west to east in their own
-# views, so the main board takes the Tiny's offset unmirrored. (Full125's and fx-Electro's J101s sit ~0.45 mm west of
-# this; the fx-Electro spec lists the nudge east as a follow-up.)
-TINY_HEADER_DY, HEADER_DX, PITCH, PINS = 12.72, 0.225, 2.54, 8
+# Smallfoot footswitch board (util-TinyFootSwitch): header J4 row 12.72 mm north of the switch centre (B2), header
+# centre 0.225 mm EAST of it (J4 centre 110.025, B2 109.8). Both boards run JACK_IN..JACK_OUT west to east in their own
+# views, so the main board takes the Tiny's offset unmirrored. The library part has its origin on the switch centre,
+# so it is placed on the hole. (Boards from before it carry a plain 1x08 socket with pins 1 and 8 unused.)
+FOOTSWITCH = "Backpack_Pedal:Footswitch_Smallfoot_v1"
+TINY_HEADER_DY, HEADER_DX, PITCH, PINS = 12.72, 0.225, 2.54, 6
 HEADER_Y = round(SWITCH_Y - TINY_HEADER_DY, 4)                                    # 133.03
 HEADER_PAD = 1.7
-TINY_BOX = (-9.95, -14.72, 9.95, 8.53)    # Tiny outline about the switch centre, x widened to the larger side
+TINY_OUTLINE = ((-9.8, -14.72), (9.95, -14.72), (9.95, -0.02), (14.5, -0.02), (14.5, 8.53), (-9.8, 8.53))   # about B2
+TINY_BOX = (min(x for x, _y in TINY_OUTLINE), min(y for _x, y in TINY_OUTLINE),
+            max(x for x, _y in TINY_OUTLINE), max(y for _x, y in TINY_OUTLINE))
 SW_COURTYARD_Y = 8.5                      # Alpha_3PDT courtyard half-height
 LED_FLANGE_R = 2.9                        # 5 mm LED flange
 TOGGLE_BOX = (-4.25, -6.5, 4.25, 6.5)     # generous mini-toggle body about a row-3 guide
 
 
-def header_pin1(switch_x: float) -> tuple:
+def header_pin1(switch_x: float, pins: int = PINS) -> tuple:
     centre = switch_x + HEADER_DX
-    return (round(centre - PITCH * (PINS - 1) / 2, 4), HEADER_Y)
+    return (round(centre - PITCH * (pins - 1) / 2, 4), HEADER_Y)
 
 
 BOTTOM_Y = 135.0
@@ -68,7 +71,7 @@ FOOTPRINTS = {
     "J102": (102.06824, 61.741142, 90, "F.Cu"),     # input jack, L7's J5
     "J103": (177.135, 62.0, 90, "F.Cu"),            # output jack, L7's J3
     "J104": (147.5, 53.6, 180, "F.Cu"),             # DC jack, L7's J4
-    "J101": (*header_pin1(SWITCH_X[0]), 90, "F.Cu"),   # bypass header at L7's bypass switch (Tayda Y -38)
+    "J101": (SWITCH_X[0], SWITCH_Y, 0, "F.Cu"),     # bypass footswitch on L7's bypass hole (Tayda Y -38)
     "BP101": (151.05, 57.25, 0, "F.Cu"),            # J104 + (3.55, 3.65), as on BlueBlood and fx-Electro
     "D102": (SWITCH_X[0], LED_Y, 180, "B.Cu"),
 }

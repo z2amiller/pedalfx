@@ -26,6 +26,7 @@ OTHER_CONNECTORS = {
     "J7": "Connector_PinHeader_1.27mm:PinHeader_2x07_P1.27mm_Vertical",
     "J4": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
     "J101": "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical",
+    "J106": "Backpack_Pedal:Footswitch_Smallfoot_v1",
     "J5": "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
     "J105": "Connector_USB:USB_C_Receptacle_GCT_USB4085",
     "J302": "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical",

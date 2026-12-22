@@ -227,272 +227,123 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:Conn_01x08_Pin"
+		(symbol "Connector_Backpack_Pedal:Footswitch_Smallfoot_v1"
+			(pin_numbers
+				(hide no)
+			)
 			(pin_names
 				(offset 1.016)
-				(hide yes)
 			)
-			(exclude_from_sim no)
-			(in_bom yes)
+			(exclude_from_sim yes)
+			(in_bom no)
 			(on_board yes)
+			(in_pos_files no)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
-				(at 0 10.16 0)
+				(at -5.08 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
 				)
 			)
-			(property "Value" "Conn_01x08_Pin"
-				(at 0 -12.7 0)
+			(property "Value" "Footswitch_Smallfoot_v1"
+				(at -5.08 -13.97 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "Backpack_Pedal:Footswitch_Smallfoot_v1"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
+						(italic yes)
 					)
-					(hide yes)
 				)
 			)
-			(property "Datasheet" "~"
+			(property "Datasheet" ""
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
+						(italic yes)
 					)
-					(hide yes)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x08, script generated"
+			(property "Description" "Smallfoot footswitch board connector (util-TinyFootSwitch, 6 pins, LEDs on the main board). Control is the switch's function, printed on silk"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
-			(property "ki_locked" ""
+			(property "Control" "BYPASS"
+				(at -5.08 -11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "footswitch 3PDT bypass daughterboard connector pedal"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
 				)
 			)
-			(property "ki_keywords" "connector"
+			(property "ki_fp_filters" "Footswitch*"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
+			(symbol "Footswitch_Smallfoot_v1_0_1"
+				(rectangle
+					(start -12.7 7.62)
+					(end 1.27 -10.16)
+					(stroke
+						(width 0.254)
+						(type default)
 					)
-					(hide yes)
+					(fill
+						(type background)
+					)
 				)
 			)
-			(symbol "Conn_01x08_Pin_1_1"
-				(rectangle
-					(start 0.8636 7.747)
-					(end 0 7.493)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start 0.8636 5.207)
-					(end 0 4.953)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start 0.8636 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start 0.8636 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start 0.8636 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start 0.8636 -4.953)
-					(end 0 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start 0.8636 -7.493)
-					(end 0 -7.747)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start 0.8636 -10.033)
-					(end 0 -10.287)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 7.62) (xy 0.8636 7.62)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 5.08) (xy 0.8636 5.08)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 2.54) (xy 0.8636 2.54)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 0) (xy 0.8636 0)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 -2.54) (xy 0.8636 -2.54)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 -5.08) (xy 0.8636 -5.08)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 -7.62) (xy 0.8636 -7.62)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 -10.16) (xy 0.8636 -10.16)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
+			(symbol "Footswitch_Smallfoot_v1_1_1"
 				(pin passive line
-					(at 5.08 7.62 180)
+					(at 5.08 5.08 180)
 					(length 3.81)
-					(name "Pin_1"
+					(name "JACK_IN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -508,9 +359,9 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 5.08 180)
+					(at 5.08 2.54 180)
 					(length 3.81)
-					(name "Pin_2"
+					(name "EFFECT_IN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -526,9 +377,9 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 2.54 180)
+					(at 5.08 0 180)
 					(length 3.81)
-					(name "Pin_3"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -544,9 +395,9 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 0 180)
+					(at 5.08 -2.54 180)
 					(length 3.81)
-					(name "Pin_4"
+					(name "SW"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -562,9 +413,9 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 -2.54 180)
+					(at 5.08 -5.08 180)
 					(length 3.81)
-					(name "Pin_5"
+					(name "EFFECT_OUT"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -580,9 +431,9 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 -5.08 180)
+					(at 5.08 -7.62 180)
 					(length 3.81)
-					(name "Pin_6"
+					(name "JACK_OUT"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -590,42 +441,6 @@
 						)
 					)
 					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -7.62 180)
-					(length 3.81)
-					(name "Pin_7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -10.16 180)
-					(length 3.81)
-					(name "Pin_8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3207,7 +3022,7 @@
 		)
 		(uuid "1b43ee36-6acc-41a6-ade9-9f82d8e88c12")
 	)
-	(text "[Optional] Can connect to LFO/etc to drive a second LED\non a daughterboard that supports it.  Active High."
+	(text "[Bigfoot] Can connect to LFO/etc to drive a second LED\non a daughterboard that supports it.  Active High."
 		(exclude_from_sim no)
 		(at 226.06 61.976 0)
 		(effects
@@ -3217,7 +3032,7 @@
 		)
 		(uuid "258f4fcb-37a4-4204-849a-6abb2b484a89")
 	)
-	(text "Connected to pedal VIN to power onboard status LEDs on\ndaughterboard (if necessary)."
+	(text "[Bigfoot] Pedal VIN, to power onboard status LEDs on\ndaughterboard (if necessary)."
 		(exclude_from_sim no)
 		(at 226.314 125.476 0)
 		(effects
@@ -3227,7 +3042,17 @@
 		)
 		(uuid "3c88122b-78cf-414e-852e-c19be43e6922")
 	)
-	(text "Only the 6 center pins are needed if there are no status LEDs\non the daughterboard (i.e. all external status LEDs are on the\nmain PCB) - can replace with 01x06 PinHeader footprint if so."
+	(text "+9VA"
+		(exclude_from_sim no)
+		(at 192.4 125.476 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "9771fad0-ae26-4f58-860e-a33ef4cdb83b")
+	)
+	(text "J101 takes a Smallfoot footswitch board (6 pins). Set its\nControl field to what the switch does: it prints on the board.\nFor a Bigfoot (8 pins, own LEDs), use Footswitch_Bigfoot_v1."
 		(exclude_from_sim no)
 		(at 223.52 26.67 0)
 		(effects
@@ -3306,16 +3131,6 @@
 			)
 		)
 		(uuid "d6013bf1-485e-48b1-8dda-a48d32e3f023")
-	)
-	(text "6 center pins\nare PPCB standard\nfootswitch breakout\ncompatible order"
-		(exclude_from_sim no)
-		(at 197.866 43.688 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "e76829a1-7438-4353-9e02-d63a3db628c8")
 	)
 	(text_box "I/O Setup"
 		(exclude_from_sim no)
@@ -3520,24 +3335,8 @@
 		(uuid "f90d1d12-60bf-4562-a1a7-ae04f829e7fa")
 	)
 	(no_connect
-		(at 223.52 35.56)
-		(uuid "18dd0896-afeb-4e87-bf13-a0f834643feb")
-	)
-	(no_connect
 		(at 31.75 109.22)
 		(uuid "6464ae27-7467-4698-9f61-c6fa24601c0c")
-	)
-	(no_connect
-		(at 220.98 53.34)
-		(uuid "87dd1da8-2d07-429a-972a-3646745edb51")
-	)
-	(no_connect
-		(at 224.79 53.34)
-		(uuid "93d662f9-f40d-4518-9c93-0e21bcb9be9b")
-	)
-	(no_connect
-		(at 220.98 35.56)
-		(uuid "d4ccb556-1e54-4ef4-88eb-be2e139ce7ad")
 	)
 	(wire
 		(pts
@@ -3589,16 +3388,6 @@
 		)
 		(uuid "1945e82d-5f55-4676-90d2-4502ac767b97")
 	)
-	(bus
-		(pts
-			(xy 187.96 38.1) (xy 210.82 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1e5d659c-0c3e-4616-9d40-5c8eb4f08c3c")
-	)
 	(wire
 		(pts
 			(xy 33.02 46.99) (xy 36.83 46.99)
@@ -3608,16 +3397,6 @@
 			(type default)
 		)
 		(uuid "26023487-1b0e-44ac-a723-c03d452bdfe5")
-	)
-	(wire
-		(pts
-			(xy 223.52 35.56) (xy 224.79 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2e2b6aa6-2360-4bb9-a003-e989c91b7221")
 	)
 	(wire
 		(pts
@@ -3678,16 +3457,6 @@
 			(type default)
 		)
 		(uuid "4b75e060-a22e-427e-b402-2e4288a2083b")
-	)
-	(bus
-		(pts
-			(xy 187.96 50.8) (xy 210.82 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4c0ba36a-a6f8-491e-82cb-84de3ac4f31e")
 	)
 	(wire
 		(pts
@@ -3891,16 +3660,6 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 53.34) (xy 245.11 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9b00d6bd-f38d-4a32-9c3d-171a310c06e3")
-	)
-	(wire
-		(pts
 			(xy 83.82 120.65) (xy 83.82 123.19)
 		)
 		(stroke
@@ -3908,16 +3667,6 @@
 			(type default)
 		)
 		(uuid "9b728229-d6ee-4042-bf9e-ce9e67790fa9")
-	)
-	(wire
-		(pts
-			(xy 245.11 52.07) (xy 245.11 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9cac1833-e924-4e72-82f4-195c47dd5b65")
 	)
 	(wire
 		(pts
@@ -4018,16 +3767,6 @@
 			(type default)
 		)
 		(uuid "b5d4f4a1-cadd-44ac-96aa-6cde55d099c6")
-	)
-	(bus
-		(pts
-			(xy 187.96 38.1) (xy 187.96 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b6fda4ea-c8c3-467d-af3a-1a23137710f4")
 	)
 	(wire
 		(pts
@@ -4299,28 +4038,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "SENSE"
-		(shape input)
-		(at 224.79 35.56 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "1a9db65f-5fee-4685-8547-2de6b4d8a621")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 233.8227 35.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 				(hide yes)
 			)
 		)
@@ -6619,7 +6336,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_01x08_Pin")
+		(lib_id "Connector_Backpack_Pedal:Footswitch_Smallfoot_v1")
 		(at 215.9 43.18 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6628,22 +6345,22 @@
 		(dnp no)
 		(uuid "8b541351-3cb2-4bd2-bbc3-873c1616190e")
 		(property "Reference" "J101"
-			(at 209.55 44.704 90)
+			(at 210.82 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "Conn_01x08_Pin"
-			(at 213.106 43.942 90)
+		(property "Value" "Footswitch_Smallfoot_v1"
+			(at 210.82 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"
+		(property "Footprint" "Backpack_Pedal:Footswitch_Smallfoot_v1"
 			(at 215.9 43.18 0)
 			(effects
 				(font
@@ -6652,7 +6369,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 215.9 43.18 0)
 			(effects
 				(font
@@ -6661,38 +6378,40 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x08, script generated"
+		(property "Description" "Smallfoot footswitch board connector (util-TinyFootSwitch, 6 pins, LEDs on the main board). Control is the switch's function, printed on silk"
 			(at 215.9 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(hide yes)
+			)
+		)
+		(property "Control" "BYPASS"
+			(at 210.82 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "1"
-			(uuid "8c213661-4720-4a33-af71-6cf4c0e25cdd")
-		)
-		(pin "2"
 			(uuid "8c551636-da42-443c-91e5-dfd4cacc23c9")
 		)
-		(pin "4"
-			(uuid "58dc0b7e-f651-4a2f-8fb0-aac44662c888")
-		)
-		(pin "5"
-			(uuid "2f77f854-66fd-4227-8844-7bfa1ce21196")
-		)
-		(pin "3"
+		(pin "2"
 			(uuid "c110c344-d3f4-4591-893a-4f49381afd86")
 		)
-		(pin "6"
+		(pin "3"
+			(uuid "58dc0b7e-f651-4a2f-8fb0-aac44662c888")
+		)
+		(pin "4"
+			(uuid "2f77f854-66fd-4227-8844-7bfa1ce21196")
+		)
+		(pin "5"
 			(uuid "5cc25abc-8433-46b9-a1ea-ad678648af1e")
 		)
-		(pin "7"
+		(pin "6"
 			(uuid "b23051cf-d0af-487f-bdcb-a8cf7e43392c")
-		)
-		(pin "8"
-			(uuid "44209afd-5ae0-4311-a7e7-66baed4f17b3")
 		)
 		(instances
 			(project "fx-Full125B"
@@ -7642,72 +7361,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+9VA")
-		(at 193.04 128.27 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "dac7344c-4341-457f-aed2-e0120c53114c")
-		(property "Reference" "#PWR0118"
-			(at 193.04 131.445 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+9VA"
-			(at 193.04 123.19 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 193.04 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 193.04 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+9VA\""
-			(at 193.04 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "fed2ed0f-2ede-430f-94a4-ac7d55694489")
-		)
-		(instances
-			(project "fx-Full125B"
-				(path "/51dd7ff8-5817-4680-be8c-9c82067deaa5/4a6baa1c-d138-4862-b9d0-d98ad688d686"
-					(reference "#PWR0118")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+9V")
 		(at 31.75 102.87 0)
 		(unit 1)
@@ -7981,72 +7634,6 @@
 			(project "fx-Full125B"
 				(path "/51dd7ff8-5817-4680-be8c-9c82067deaa5/4a6baa1c-d138-4862-b9d0-d98ad688d686"
 					(reference "R105")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+9VA")
-		(at 245.11 52.07 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "f60540ef-78ee-44c9-95a7-756dece44a2a")
-		(property "Reference" "#PWR0103"
-			(at 245.11 55.245 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+9VA"
-			(at 245.11 46.99 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 245.11 52.07 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 245.11 52.07 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+9VA\""
-			(at 245.11 52.07 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "aff1da7b-7c32-4dd6-b61d-57a7f82cc8d9")
-		)
-		(instances
-			(project "fx-Full125B"
-				(path "/51dd7ff8-5817-4680-be8c-9c82067deaa5/4a6baa1c-d138-4862-b9d0-d98ad688d686"
-					(reference "#PWR0103")
 					(unit 1)
 				)
 			)

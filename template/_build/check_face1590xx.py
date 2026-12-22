@@ -183,15 +183,16 @@ def board_leds(board_text):
 
 
 def board_footswitches(board_text):
-    """Tayda Y of every footswitch: one per util-TinyFootSwitch header (a 1x08 2.54 mm socket or header) sitting
-    within 0.5 mm of where geometry.header_pin1 puts it for one of the three switch columns. A footswitch's LED is
-    not proof of a switch: fx-IVP's centre LED (PEAK) has none."""
+    """Tayda Y of every footswitch at one of the three switch columns, within 0.5 mm: a Footswitch_* library part, whose
+    origin is the switch centre, or on older boards a plain 1x08 2.54 mm socket or header whose pin 1 is where
+    geometry.header_pin1 puts it. A footswitch's LED is not proof of a switch: fx-IVP's centre LED (PEAK) has none."""
     out = []
     for _ref, lib, x, y, _rot, _pads in _footprints(board_text):
-        if not re.search(r':Pin(Socket|Header)_1x08_P2\.54mm_Vertical$', lib):
+        part = re.search(r':Footswitch_\w+_v\d+$', lib)
+        if not part and not re.search(r':Pin(Socket|Header)_1x08_P2\.54mm_Vertical$', lib):
             continue
         for sx in G.SWITCH_X:
-            hx, hy = G.header_pin1(sx)
+            hx, hy = (sx, G.SWITCH_Y) if part else G.header_pin1(sx, 8)
             if abs(x - hx) <= 0.5 and abs(y - hy) <= 0.5:
                 out.append(round(G.CENTRE[0] - sx, 4))
     return sorted(set(out))

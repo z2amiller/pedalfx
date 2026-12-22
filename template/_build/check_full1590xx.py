@@ -46,7 +46,7 @@ def _footprints(items):
         x, y, rot = at[0], at[1], at[2] if len(at) > 2 else 0.0
         layer = re.search(r'\(layer "([^"]+)"\)', b).group(1)
         pads = [(m.group(1), *_num(m.group(2))[:2]) for m in re.finditer(r'\(pad "([^"]*)" \w+ \w+\s*\(at ([-\d. ]+)\)', b)]
-        fps[ref] = {"x": x, "y": y, "rot": rot, "layer": layer, "pads": pads}
+        fps[ref] = {"lib": re.match(r'\(footprint "([^"]+)"', b).group(1), "x": x, "y": y, "rot": rot, "layer": layer, "pads": pads}
     return fps
 
 
@@ -142,8 +142,11 @@ def check(pcb_path, project_dir=None) -> list:
     j101 = fps.get("J101")
     if j101:
         pads = {n: pad_abs(j101, lx, ly) for n, lx, ly in j101["pads"]}
-        if "1" in pads and "8" in pads and not pads["1"][0] < pads["8"][0]:
-            fail.append("J101 pin 1 not west of pin 8")
+        if j101["lib"] != G.FOOTSWITCH:
+            fail.append(f"J101 is {j101['lib']}, expected {G.FOOTSWITCH}")
+        last = max((n for n in pads if n.isdigit()), key=int, default=None)
+        if "1" in pads and last != "1" and not pads["1"][0] < pads[last][0]:
+            fail.append(f"J101 pin 1 not west of pin {last}")
     for ref in G.REMOVED:
         if ref in fps:
             fail.append(f"{ref} still present")

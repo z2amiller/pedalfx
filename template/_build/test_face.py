@@ -364,6 +364,18 @@ def test_builder_rejects_bad_row_name(tmp_path):
         assert run.returncode != 0 and why in run.stdout + run.stderr
 
 
+def _switch_part(kind, x, y):
+    return (f'\t(footprint "Backpack_Pedal:Footswitch_{kind}_v1"\n\t\t(layer "F.Cu")\n\t\t(at {x} {y})\n'
+            f'\t\t(property "Reference" "J1"\n\t\t\t(at 0 0 0)\n\t\t)\n\t)\n')
+
+
+def test_footswitches_from_the_footswitch_parts():
+    from check_face1590xx import board_footswitches
+    board = ("(kicad_pcb\n" + _switch_part("Smallfoot", 185.5, 145.75) + _switch_part("Bigfoot", 109.5, 145.75)
+             + _switch_part("Smallfoot", 147.5, 120.0) + ")\n")             # the last one is on no switch hole
+    assert board_footswitches(board) == [-38.0, 38.0]
+
+
 def test_footswitches_from_headers():
     from check_face1590xx import board_footswitches
     if REVOLVER.exists():

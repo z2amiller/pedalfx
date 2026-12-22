@@ -133,8 +133,8 @@ class Sch(kisch.Schematic):
             self._prop("Datasheet", "", x, y, hide=True),
             self._prop("Description", "", x, y, hide=True),
         ]
-        for k, v in (fields or {}).items():
-            props.append(self._prop(k, v, x, y, hide=True))
+        for k, v in (fields or {}).items():       # a (value, x, y) field shows, there
+            props.append(self._prop(k, *v, justify=None) if isinstance(v, tuple) else self._prop(k, v, x, y, hide=True))
         pin_lines = "".join(f'\n\t\t(pin "{num}"\n\t\t\t(uuid "{U()}")\n\t\t)' for num, *_ in pins)
         mir = f"\n\t\t(mirror {mirror})" if mirror else ""
         self.items.append(
@@ -253,7 +253,7 @@ def edit_setup(base):
     s = Sch(PROJECT, SETUP_PATH, "", pwr=140, flg=140)
     bp = s.part("Connector_Backpack_Pedal:Backpack_Power_v1", "BP101", "Backpack_Power_v1",
                 "Backpack_Pedal:Backpack_Power_v1", 53.34, 111.76, 0, ref_at=(53.34, 103.0), val_at=(53.34, 120.0),
-                just="center", hide_value=True)
+                just="center", hide_value=True, fields={"Backpack": ("TYPE?", 48.26, 109.22)})
     # P1 +9V_RAW (68.58,106.68)  P4 +9VA (68.58,109.22)  A4 (68.58,114.3)  A1 (68.58,116.84); GND pins y=121.92
     s.w(("BP101", "P1"), (71.12, 106.68), (71.12, 104.14))
     s.power("power:+9V", "+9V", (71.12, 104.14))
