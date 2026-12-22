@@ -205,7 +205,8 @@ def test_builder_refuses_locked(tmp_path):
 
 
 def test_builder_two_switch(tmp_path):
-    board = _variant(tmp_path, lambda ref, b: None if ref in ("D110", "J106") else b)   # drop the centre LED + switch
+    board = _variant(tmp_path, lambda ref, b: None if ref in ("D110", "J106", "J108") else b)
+    # drops the centre LED + switch: J106 was the plain header, J108 is the footswitch part
     out = tmp_path / "face-Two"
     run = _build(board, out)
     assert run.returncode == 0, run.stdout + run.stderr
