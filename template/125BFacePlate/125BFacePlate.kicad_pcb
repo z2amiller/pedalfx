@@ -2450,8 +2450,8 @@
 		(uuid "e526c8bb-7a5a-4dd0-8cfa-a010983e7342")
 	)
 	(gr_line
-		(start 158.1125 132.125)
-		(end 82.2875 132.125)
+		(start 158.1125 133.03)
+		(end 82.2875 133.03)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -4204,7 +4204,7 @@
 		)
 	)
 	(gr_text "Header Pin Centers\nfor Footswitch\nDaughterboard"
-		(at 146.15 134.175 0)
+		(at 146.15 135.08 0)
 		(layer "User.3")
 		(uuid "ca149f29-801a-429d-9d5a-a25552ecf97d")
 		(effects

@@ -3322,7 +3322,7 @@
 		)
 		(uuid "41ec574f-139c-437a-bcc1-16b6d34c823b")
 	)
-	(text "J101 takes a Smallfoot footswitch board (6 pins). Set its\nControl field to what the switch does: it prints on the board.\nFor a Bigfoot (8 pins, own LEDs), use Footswitch_Bigfoot_v1."
+	(text "J101 takes a Smallfoot footswitch board (6 pins). Set its\nControl field to what the switch does: it prints on the board.\nRows marked [Bigfoot] are for daughterboard pedals: on this\nboard a Bigfoot's header would land below the bottom edge."
 		(exclude_from_sim no)
 		(at 223.52 26.67 0)
 		(effects
