@@ -39,3 +39,6 @@ fp-info-cache
 
 # python
 __pycache__/
+
+# KiCad local history
+.history/
