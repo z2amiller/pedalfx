@@ -92,11 +92,29 @@ def test_check_face_flags_old_template():
         assert word in msgs
 
 
-# --- Task 3: the faceplate builder, run on the real fx-Revolver board --------------------------------------------
+# --- Task 3: the faceplate builder, run on fx-Revolver's V1 board -----------------------------------------------
+import atexit  # noqa: E402
 import json  # noqa: E402
+import shutil  # noqa: E402
+import tempfile  # noqa: E402
 
 KICAD_PYTHON = "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3"
-REVOLVER = Path.home() / "Documents/repos/fx-Revolver/fx-Revolver.kicad_pcb"
+REVOLVER_REPO, REVOLVER_V1 = Path.home() / "Documents/repos/fx-Revolver", "a58b729"
+
+
+def _revolver_v1() -> Path:
+    """fx-Revolver's V1 board, read from its history: ten pots and three footswitch parts. V2 swapped two of the pots for
+    toggles, which the builder refuses. A path that doesn't exist (the tests then skip) without that repository."""
+    out = Path(tempfile.mkdtemp(prefix="revolver-v1-")) / "fx-Revolver.kicad_pcb"
+    atexit.register(shutil.rmtree, out.parent, ignore_errors=True)
+    git = subprocess.run(["git", "-C", str(REVOLVER_REPO), "show", f"{REVOLVER_V1}:fx-Revolver.kicad_pcb"],
+                         capture_output=True)
+    if git.returncode == 0:
+        out.write_bytes(git.stdout)
+    return out
+
+
+REVOLVER = _revolver_v1()
 PHARMACIST = "RV301,RV302,RV303,RV304,RV305,RV306,RV307"
 MOCKER = "RV201,RV202,RV203"
 
@@ -387,7 +405,6 @@ def test_footswitches_from_headers():
 
 # --- Tool holes: JLC's audit rejected routed-only faceplates for an empty drill file (2026-12-12, kicad-nx29d) ----
 import re  # noqa: E402
-import shutil  # noqa: E402
 
 KICAD_CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 
