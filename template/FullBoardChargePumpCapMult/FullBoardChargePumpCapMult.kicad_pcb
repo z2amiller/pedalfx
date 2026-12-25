@@ -6374,7 +6374,7 @@
 				)
 			)
 		)
-		(property "Value" "SMF24A"
+		(property "Value" "SMF18CA"
 			(at 0 2 0)
 			(layer "F.Fab")
 			(uuid "e7369a42-0dcd-485c-b274-17ea716a5cd4")
@@ -6385,7 +6385,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/doc?85881"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6398,7 +6398,7 @@
 				)
 			)
 		)
-		(property "Description" "200W unidirectional Transil Transient Voltage Suppressor, 24Vrwm, SMF"
+		(property "Description" "Bidirectional transient-voltage-suppression diode"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6411,7 +6411,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19077514"
+		(property "LCSC" "C19077513"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
