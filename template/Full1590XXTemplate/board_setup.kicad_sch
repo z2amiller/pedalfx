@@ -1796,7 +1796,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Diode:SMF24A"
+		(symbol "Device:D_TVS"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1819,7 +1819,7 @@
 					)
 				)
 			)
-			(property "Value" "SMF24A"
+			(property "Value" "D_TVS"
 				(at 0 -2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1829,29 +1829,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Diode_SMD:D_SMF"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.vishay.com/doc?85881"
-				(at -1.27 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "200W unidirectional Transil Transient Voltage Suppressor, 24Vrwm, SMF"
+			(property "Footprint" ""
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1862,7 +1840,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "diode TVS voltage suppressor"
+			(property "Datasheet" ""
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1873,7 +1851,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "D*SMF*"
+			(property "Description" "Bidirectional transient-voltage-suppression diode"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1884,10 +1862,32 @@
 					)
 				)
 			)
-			(symbol "SMF24A_0_1"
+			(property "ki_keywords" "diode TVS thyrector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "D_TVS_0_1"
 				(polyline
 					(pts
-						(xy -0.762 1.27) (xy -1.27 1.27) (xy -1.27 -1.27)
+						(xy -2.54 1.27) (xy -2.54 -1.27) (xy 2.54 1.27) (xy 2.54 -1.27) (xy -2.54 1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -1899,7 +1899,7 @@
 				)
 				(polyline
 					(pts
-						(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+						(xy 0.508 1.27) (xy 0 1.27) (xy 0 -1.27) (xy -0.508 -1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -1909,8 +1909,20 @@
 						(type none)
 					)
 				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 			)
-			(symbol "SMF24A_1_1"
+			(symbol "D_TVS_1_1"
 				(pin passive line
 					(at -3.81 0 0)
 					(length 2.54)
@@ -7307,7 +7319,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Diode:SMF24A")
+		(lib_id "Device:D_TVS")
 		(at 36.83 114.3 270)
 		(unit 1)
 		(body_style 1)
@@ -7328,7 +7340,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SMF24A"
+		(property "Value" "SMF18CA"
 			(at 39.624 111.252 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7350,7 +7362,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/doc?85881"
+		(property "Datasheet" ""
 			(at 36.83 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -7361,7 +7373,7 @@
 				)
 			)
 		)
-		(property "Description" "200W unidirectional Transil Transient Voltage Suppressor, 24Vrwm, SMF"
+		(property "Description" "Bidirectional transient-voltage-suppression diode"
 			(at 36.83 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -7372,7 +7384,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19077514"
+		(property "LCSC" "C19077513"
 			(at 36.83 114.3 0)
 			(hide yes)
 			(show_name no)
