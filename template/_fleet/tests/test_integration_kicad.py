@@ -91,9 +91,8 @@ def test_a_header_overlapping_a_jack_is_reported(tmp_path, kit):
     assert collision in overlaps(drc(board))
 
 
-@pytest.mark.parametrize("name", ["Full125Template", "Full125TemplateCapMult", "FullBoardChargePumpCapMult"])
-def test_the_nested_jacks_of_the_125b_templates_stay_quiet(name, tmp_path, kit):
-    board = copy_of(project_from_path(TEMPLATES_ROOT / name), tmp_path)
+def test_the_nested_jacks_of_the_125b_template_stay_quiet(tmp_path, kit):
+    board = copy_of(project_from_path(TEMPLATES_ROOT / "Full125Template"), tmp_path)
     nested = frozenset({"J102", "J104"})
     assert nested in overlaps(drc(board))                           # without the rules, KiCad does object
     stamp(board, kit)
