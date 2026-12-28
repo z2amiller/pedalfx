@@ -243,230 +243,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Backpack_Pedal:Footswitch_Smallfoot_v1"
-			(pin_numbers
-				(hide no)
-			)
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim yes)
-			(in_bom no)
-			(on_board yes)
-			(in_pos_files no)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at -5.08 10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Footswitch_Smallfoot_v1"
-				(at -5.08 -13.97 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Backpack_Pedal:Footswitch_Smallfoot_v1"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(italic yes)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(italic yes)
-					)
-				)
-			)
-			(property "Description" "Smallfoot footswitch board connector (util-TinyFootSwitch, 6 pins, LEDs on the main board). Control is the switch's function, printed on silk"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Control" "BYPASS"
-				(at -5.08 -11.43 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "footswitch 3PDT bypass daughterboard connector pedal"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Footswitch*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Footswitch_Smallfoot_v1_0_1"
-				(rectangle
-					(start -12.7 7.62)
-					(end 1.27 -10.16)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "Footswitch_Smallfoot_v1_1_1"
-				(pin passive line
-					(at 5.08 5.08 180)
-					(length 3.81)
-					(name "JACK_IN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 2.54 180)
-					(length 3.81)
-					(name "EFFECT_IN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 0 180)
-					(length 3.81)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -2.54 180)
-					(length 3.81)
-					(name "SW"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -5.08 180)
-					(length 3.81)
-					(name "EFFECT_OUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -7.62 180)
-					(length 3.81)
-					(name "JACK_OUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Connector:TestPoint_Flag"
 			(pin_numbers
 				(hide yes)
@@ -927,6 +703,227 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Backpack_Pedal:Footswitch_Smallfoot_v1"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim yes)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files no)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at -5.08 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Footswitch_Smallfoot_v1"
+				(at -5.08 -13.97 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Backpack_Pedal:Footswitch_Smallfoot_v1"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+				)
+			)
+			(property "Description" "Smallfoot footswitch board connector (util-TinyFootSwitch, 6 pins, LEDs on the main board). Control is the switch's function, printed on silk"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Control" "BYPASS"
+				(at -5.08 -11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "footswitch 3PDT bypass daughterboard connector pedal"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Footswitch*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Footswitch_Smallfoot_v1_0_1"
+				(rectangle
+					(start -12.7 7.62)
+					(end 1.27 -10.16)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Footswitch_Smallfoot_v1_1_1"
+				(pin passive line
+					(at 5.08 5.08 180)
+					(length 3.81)
+					(name "JACK_IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 2.54 180)
+					(length 3.81)
+					(name "EFFECT_IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 3.81)
+					(name "SW"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -5.08 180)
+					(length 3.81)
+					(name "EFFECT_OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -7.62 180)
+					(length 3.81)
+					(name "JACK_OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:C_Polarized_Small_US"
 			(pin_numbers
 				(hide yes)
@@ -1246,6 +1243,172 @@
 					(at 0 -2.54 90)
 					(length 2.032)
 					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:D_TVS"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "D_TVS"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Bidirectional transient-voltage-suppression diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode TVS thyrector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "D_TVS_0_1"
+				(polyline
+					(pts
+						(xy -2.54 1.27) (xy -2.54 -1.27) (xy 2.54 1.27) (xy 2.54 -1.27) (xy -2.54 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 1.27) (xy 0 1.27) (xy 0 -1.27) (xy -0.508 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "D_TVS_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1786,596 +1949,6 @@
 						)
 					)
 					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Device:D_TVS"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "D"
-				(at 0 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "D_TVS"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Bidirectional transient-voltage-suppression diode"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "diode TVS thyrector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "D_TVS_0_1"
-				(polyline
-					(pts
-						(xy -2.54 1.27) (xy -2.54 -1.27) (xy 2.54 1.27) (xy 2.54 -1.27) (xy -2.54 1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.508 1.27) (xy 0 1.27) (xy 0 -1.27) (xy -0.508 -1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 0) (xy -1.27 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "D_TVS_1_1"
-				(pin passive line
-					(at -3.81 0 0)
-					(length 2.54)
-					(name "A1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 3.81 0 180)
-					(length 2.54)
-					(name "A2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Mechanical:Housing_Pad"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "N"
-				(at 4.445 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "Housing_Pad"
-				(at 4.445 -1.905 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" ""
-				(at 1.905 1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 1.905 1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Housing with connection pin"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "housing enclosure shield"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Housing_Pad_0_1"
-				(polyline
-					(pts
-						(xy -5.08 0) (xy 0 0) (xy 3.81 3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -5.08 0) (xy -5.08 -4.445) (xy 0 -4.445) (xy 3.81 -0.635) (xy 3.81 3.81) (xy -1.27 3.81) (xy -5.08 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -4.445 -0.635)
-					(end -0.635 -1.905)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -3.8862 -1.5748) (xy -3.8354 -1.3716)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center -3.81 -3.175)
-					(radius 0.635)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy -3.7846 -1.2192) (xy -3.7338 -0.9652)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -3.7846 -1.6764) (xy -3.429 -1.6764)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -3.683 -1.3208) (xy -3.3782 -1.3208)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -3.5814 -0.9144) (xy -3.2766 -0.9144)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -3.2766 -1.6256) (xy -3.2258 -1.3716)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -3.175 -1.2192) (xy -3.1242 -0.9652)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.9718 -1.5748) (xy -2.921 -1.3716)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.8702 -1.2192) (xy -2.8194 -0.9652)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.8702 -1.6764) (xy -2.5146 -1.6764)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.7686 -1.3208) (xy -2.4638 -1.3208)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.667 -0.9144) (xy -2.3622 -0.9144)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.3622 -1.6256) (xy -2.3114 -1.3716)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.2606 -1.2192) (xy -2.2098 -0.9652)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.0574 -1.5748) (xy -2.0066 -1.3716)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.9558 -1.2192) (xy -1.905 -0.9652)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.9558 -1.6764) (xy -1.6002 -1.6764)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.8542 -1.3208) (xy -1.5494 -1.3208)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.7526 -0.9144) (xy -1.4478 -0.9144)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.4478 -1.6256) (xy -1.397 -1.3716)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.3462 -1.2192) (xy -1.2954 -0.9652)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center -1.27 -3.175)
-					(radius 0.635)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 0) (xy 0 -4.445)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Housing_Pad_1_1"
-				(pin input line
-					(at -5.08 -5.08 90)
-					(length 2.54)
-					(name "PAD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3324,16 +2897,6 @@
 		)
 		(uuid "3c88122b-78cf-414e-852e-c19be43e6922")
 	)
-	(text "+9VA"
-		(exclude_from_sim no)
-		(at 192.4 125.476 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "41ec574f-139c-437a-bcc1-16b6d34c823b")
-	)
 	(text "J101 takes a Smallfoot footswitch board (6 pins). Set its\nControl field to what the switch does: it prints on the board.\nRows marked [Bigfoot] are for daughterboard pedals: on this\nboard a Bigfoot's header would land below the bottom edge."
 		(exclude_from_sim no)
 		(at 223.52 26.67 0)
@@ -3344,16 +2907,6 @@
 		)
 		(uuid "3eb6ba26-4183-46bd-bcef-57d772ff424d")
 	)
-	(text "Optional - Keystone 590\nbattery clip as enclosure\ngrounding spring."
-		(exclude_from_sim no)
-		(at 62.23 40.132 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "950caf6e-d994-40ad-8eb4-7b8e11527757")
-	)
 	(text "Output of the PCB.  Connected to JACK_OUT\nwhen footswitch is engaged."
 		(exclude_from_sim no)
 		(at 225.044 105.918 0)
@@ -3363,6 +2916,16 @@
 			)
 		)
 		(uuid "9624bb3b-f04c-4195-a06f-e18c4c94c8bf")
+	)
+	(text "+9VA"
+		(exclude_from_sim no)
+		(at 192.4 125.476 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "9771fad0-ae26-4f58-860e-a33ef4cdb83b")
 	)
 	(text "Audio out to the jacks. Connected to EFFECT_OUT when\nthe footswitch is engaged, or JACK_IN when in bypass."
 		(exclude_from_sim no)
@@ -3454,7 +3017,7 @@
 		)
 		(uuid "3435e8e8-e900-4dc6-a0a9-f6b7c72af8b7")
 	)
-	(text_box "Physical Connections -\nAudio Jacks, enclosure\nground connection"
+	(text_box "Physical Connections -\nAudio Jacks"
 		(exclude_from_sim no)
 		(at 18.415 17.145 0)
 		(size 86.36 51.435)
@@ -3474,7 +3037,7 @@
 		)
 		(uuid "6d8cc4b5-cedd-464b-99ff-a6b7811aa83f")
 	)
-	(text_box "Sstatus LEDs"
+	(text_box "Status LEDs"
 		(exclude_from_sim no)
 		(at 105.41 17.145 0)
 		(size 80.01 50.8)
@@ -3494,7 +3057,7 @@
 		)
 		(uuid "8d2c9f57-e99f-4c51-aa5f-67fbd5ebf27a")
 	)
-	(text_box "Power Section - power backpack BP101\n(+9V_RAW out, filtered +9VA back)\nand a 1/2 VCC VREF."
+	(text_box "Power Section - power backpack BP101\n(+9V out, clean +9VA back) and a 1/2\nVCC VREF. Put the backpack's name in\nBP101's Backpack field."
 		(exclude_from_sim no)
 		(at 18.415 69.85 0)
 		(size 85.725 66.04)
@@ -4045,16 +3608,6 @@
 			(type default)
 		)
 		(uuid "e299732c-5351-4a2d-980a-981cde81f42b")
-	)
-	(wire
-		(pts
-			(xy 48.26 36.83) (xy 48.26 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e73871aa-0dd8-4654-bab2-18d087a3905d")
 	)
 	(wire
 		(pts
@@ -4619,7 +4172,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -4694,7 +4247,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+9VA")
+		(lib_id "power:+9V")
 		(at 124.46 38.1 0)
 		(unit 1)
 		(body_style 1)
@@ -4716,7 +4269,7 @@
 				)
 			)
 		)
-		(property "Value" "+9VA"
+		(property "Value" "+9V"
 			(at 124.46 33.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5037,7 +4590,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -5117,96 +4670,6 @@
 			(project "fx-Full1590XX"
 				(path "/51dd7ff8-5817-4680-be8c-9c82067deaa5/4a6baa1c-d138-4862-b9d0-d98ad688d686"
 					(reference "TP102")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:Housing_Pad")
-		(at 53.34 31.75 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "2214eb80-c41d-40e9-bedd-e654afbca83b")
-		(property "Reference" "N101"
-			(at 58.42 30.7974 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Housing_Pad"
-			(at 58.42 33.3374 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Battery:BatteryHolder_Keystone_590"
-			(at 55.245 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 55.245 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "GND"
-			(at 53.34 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C3029553"
-			(at 53.34 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "73b36ac7-7da7-4af9-8757-105d748540f1")
-		)
-		(instances
-			(project "fx-Full1590XX"
-				(path "/51dd7ff8-5817-4680-be8c-9c82067deaa5/4a6baa1c-d138-4862-b9d0-d98ad688d686"
-					(reference "N101")
 					(unit 1)
 				)
 			)
@@ -5296,7 +4759,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -5698,7 +5161,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+9VA")
+		(lib_id "power:+9V")
 		(at 139.7 38.1 0)
 		(unit 1)
 		(body_style 1)
@@ -5720,7 +5183,7 @@
 				)
 			)
 		)
-		(property "Value" "+9VA"
+		(property "Value" "+9V"
 			(at 139.7 33.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5954,83 +5417,6 @@
 			(project "fx-Full1590XX"
 				(path "/51dd7ff8-5817-4680-be8c-9c82067deaa5/4a6baa1c-d138-4862-b9d0-d98ad688d686"
 					(reference "R104")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 48.26 39.37 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "53e49cf8-9ccd-42a6-b0c2-4b1c201a5b74")
-		(property "Reference" "#PWR0114"
-			(at 48.26 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 48.768 44.958 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 48.26 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 48.26 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 48.26 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "61b963aa-35b3-4eca-85fd-acaa16f3d28f")
-		)
-		(instances
-			(project "fx-Full1590XX"
-				(path "/51dd7ff8-5817-4680-be8c-9c82067deaa5/4a6baa1c-d138-4862-b9d0-d98ad688d686"
-					(reference "#PWR0114")
 					(unit 1)
 				)
 			)
@@ -6778,7 +6164,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+9VA")
+		(lib_id "power:+9V")
 		(at 154.94 38.1 0)
 		(unit 1)
 		(body_style 1)
@@ -6800,7 +6186,7 @@
 				)
 			)
 		)
-		(property "Value" "+9VA"
+		(property "Value" "+9V"
 			(at 154.94 33.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7859,7 +7245,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -8114,7 +7500,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cffa9078-076a-43ec-a4a7-000bc29b38af")
+		(uuid "6a209730-8557-488a-badc-bc74e7801f73")
 		(property "Reference" "BP101"
 			(at 53.34 103 0)
 			(show_name no)
@@ -8136,7 +7522,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Backpack_Pedal:Backpack_Power_v1"
+		(property "Footprint" "Backpack_Pedal:Backpack_Power_v1_StandoffPin"
 			(at 53.34 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -8180,28 +7566,28 @@
 			)
 		)
 		(pin "P1"
-			(uuid "905dabfc-6714-4663-a922-b4ac5d2133c1")
+			(uuid "8d86e631-8767-4da3-a55c-517d4a4fd5a9")
 		)
 		(pin "P4"
-			(uuid "640b54ea-430f-43e7-b4cd-00bd3fe488bd")
+			(uuid "7852bced-0a08-4462-8317-a73ba70e28e1")
 		)
 		(pin "A4"
-			(uuid "2f044a56-60ae-414a-ba88-0afbf7406f5d")
+			(uuid "8bc27c7f-ca42-4179-83b4-4fef0b6eeb3a")
 		)
 		(pin "A1"
-			(uuid "bd17eb40-9ed9-4c4d-96fc-55b5277185b7")
+			(uuid "4063a260-a47f-4756-9d10-d969fa3eabb7")
 		)
 		(pin "P2"
-			(uuid "24a835a8-e65d-43b2-8576-f6570f3c3639")
+			(uuid "ff264e97-8233-4fdf-8050-5396bd8996cf")
 		)
 		(pin "P3"
-			(uuid "48beb783-72a1-40a8-8953-06f5aa6d6bd9")
+			(uuid "680cbbd2-6c74-46c7-96ff-48531065b8e5")
 		)
 		(pin "A2"
-			(uuid "5775217a-8462-4e53-840d-194657e33beb")
+			(uuid "cb325aaf-a01f-469b-9f6f-685363c66b59")
 		)
 		(pin "A3"
-			(uuid "527a7a75-3275-4ec0-9505-c86e05d1b893")
+			(uuid "09f60b0c-3653-474c-ac2c-0a91833d5391")
 		)
 		(instances
 			(project "fx-Full1590XX"
@@ -8220,7 +7606,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e46bb0ef-9e10-4344-96fc-97ab14dc0fcd")
+		(uuid "1b22a6b7-2e26-4aad-a244-c51644c87c67")
 	)
 	(wire
 		(pts
@@ -8230,7 +7616,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "394b2427-4acf-42d0-b69b-5a81a10e121a")
+		(uuid "57d6fe77-54a9-430e-9b6b-0601bd0f7d9b")
 	)
 	(symbol
 		(lib_id "power:+9V")
@@ -8242,7 +7628,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ae76e1a7-2a19-4773-9361-397796f18ebc")
+		(uuid "7f98495c-10e8-405c-9ee4-e006b1e8d30b")
 		(property "Reference" "#PWR0140"
 			(at 71.12 104.14 0)
 			(hide yes)
@@ -8298,7 +7684,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ca23e6d0-9582-4ade-a9de-3c0c73d3c6d8")
+			(uuid "111051d5-ed7e-443d-b30b-18a77ed8e36c")
 		)
 		(instances
 			(project "fx-Full1590XX"
@@ -8317,7 +7703,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7a7d369f-4607-48c1-99aa-7be8ea487cc3")
+		(uuid "d72e303f-b4f7-4c44-8936-b51b2b6ea8d1")
 	)
 	(wire
 		(pts
@@ -8327,7 +7713,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "82c4e411-c1e2-4ff6-8d6d-2e4ff34152a2")
+		(uuid "d034e3b3-e39f-438f-a77a-8e214cb25258")
 	)
 	(wire
 		(pts
@@ -8337,7 +7723,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4d6a3f63-e083-427d-ba71-3bdecc040644")
+		(uuid "c641906a-d5db-4204-aa6f-8bcd8c7ecb6d")
 	)
 	(wire
 		(pts
@@ -8347,7 +7733,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "68b6720b-208c-4b5c-994f-06b4816f1e82")
+		(uuid "30983bd2-611a-47be-97b2-5999f316bb84")
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -8359,7 +7745,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5121fdf4-1b71-4eb9-876b-de44854352de")
+		(uuid "7a01d86b-1308-447d-abf8-12890b33729a")
 		(property "Reference" "#FLG0140"
 			(at 39.37 102.87 0)
 			(hide yes)
@@ -8415,7 +7801,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "1c23e5ca-f7c6-4489-8c8c-401bc8871e5c")
+			(uuid "ace21b7a-c0e9-49cb-b358-1382ab5e2935")
 		)
 		(instances
 			(project "fx-Full1590XX"
@@ -8428,11 +7814,11 @@
 	)
 	(no_connect
 		(at 68.58 114.3)
-		(uuid "a297eaf8-b207-4e3b-b2dc-04a3b3ed73d6")
+		(uuid "91f5eb47-0655-47a7-9467-2eb1c4312817")
 	)
 	(no_connect
 		(at 68.58 116.84)
-		(uuid "618a31ec-0c5f-4996-9c50-fbb21443c9c1")
+		(uuid "2c94d292-1aa4-4659-95d3-350496bd7314")
 	)
 	(wire
 		(pts
@@ -8442,13 +7828,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "64943071-5e41-47a3-b05f-58b2e42d58bb")
+		(uuid "b28cfa28-a2e6-43d2-8c49-b8bb1f69db31")
 	)
 	(junction
 		(at 49.53 123.19)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "5862ad3b-982b-4469-b548-fc8448dc5487")
+		(uuid "cc9ddc11-02a7-4c1c-90c1-5137cba10321")
 	)
 	(wire
 		(pts
@@ -8458,13 +7844,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "22e3c653-247b-48ed-8b5c-0f7fc7129b16")
+		(uuid "80f77f7e-d250-46ab-8f24-47d2b2126924")
 	)
 	(junction
 		(at 52.07 123.19)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "4b60cfac-0141-4793-b41c-94b8663f65eb")
+		(uuid "c45c2860-d186-4343-b737-2c70330cebb8")
 	)
 	(wire
 		(pts
@@ -8474,13 +7860,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "51e6d742-5617-4708-a49c-77bb6d91b937")
+		(uuid "3d08e739-71ad-4c93-9a07-5e495be473ef")
 	)
 	(junction
 		(at 54.61 123.19)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "0eb09e57-399a-4fe1-a8c1-d0f3d4820639")
+		(uuid "6bebcf50-6bb5-48c4-845e-b6b4b1e3b506")
 	)
 	(wire
 		(pts
@@ -8490,13 +7876,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "83ff8afe-816a-4d93-b1f4-da9f000851be")
+		(uuid "6f86c40c-5e71-4cde-8cc2-c3cb57ea74af")
 	)
 	(junction
 		(at 57.15 123.19)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "9c7fa4cd-a7b2-4410-9cd3-c93c1149a80b")
+		(uuid "5d5a6265-3136-4a64-91b2-5ae268e414aa")
 	)
 	(wire
 		(pts
@@ -8506,7 +7892,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2355da1c-2b78-41d3-a5c0-6f8bf1b6c979")
+		(uuid "d60298e4-786d-44b1-a0f4-f532424fcfd2")
 	)
 	(wire
 		(pts
@@ -8516,18 +7902,18 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8b68ee77-b538-44c6-aee5-f1b5df0306ea")
+		(uuid "ec3fab0b-a0bb-41ca-9fae-91e4e0a28c94")
 	)
 	(junction
 		(at 76.2 102.87)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "487c87ab-d8e7-48ed-b8ec-e5d88037c4b8")
+		(uuid "0b4d6464-a19e-430e-abf3-dbed94966c27")
 	)
 	(junction
 		(at 76.2 123.19)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "8898223c-6835-40c3-b394-29282108bbc1")
+		(uuid "58a3e257-6c1f-454b-abb1-4c8f75f491af")
 	)
 )

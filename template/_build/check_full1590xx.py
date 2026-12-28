@@ -147,6 +147,8 @@ def check(pcb_path, project_dir=None) -> list:
         last = max((n for n in pads if n.isdigit()), key=int, default=None)
         if "1" in pads and last != "1" and not pads["1"][0] < pads[last][0]:
             fail.append(f"J101 pin 1 not west of pin {last}")
+    if "BP101" in fps and fps["BP101"]["lib"] != G.BACKPACK:
+        fail.append(f"BP101 is {fps['BP101']['lib']}, expected {G.BACKPACK}")
     for ref in G.REMOVED:
         if ref in fps:
             fail.append(f"{ref} still present")
@@ -180,8 +182,9 @@ def check(pcb_path, project_dir=None) -> list:
             fail.append(f"3PDT courtyard {d:.2f} mm from the bottom edge")
         if j101:
             worst = min(bottom - (pad_abs(j101, lx, ly)[1] + G.HEADER_PAD / 2) for _n, lx, ly in j101["pads"])
-            if worst < G.CLEAR["pad_edge"]:
-                fail.append(f"J101 pad {worst:.2f} mm from the bottom edge")
+            need = G.TRACE_CLEAR + G.TRACE + G.EDGE_CLEAR
+            if worst < need:
+                fail.append(f"J101 pad {worst:.2f} mm from the bottom edge: a {G.TRACE} mm track needs {need:.2f}")
     h = G.HEADER_PAD / 2
     for i, sx in enumerate(G.SWITCH_X):
         if i == 0 and j101:

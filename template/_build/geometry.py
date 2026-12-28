@@ -40,7 +40,8 @@ LED_Y = tayda_to_board(LED_X_TAYDA, 0.0)[1]                                     
 # so it is placed on the hole. (Boards from before it carry a plain 1x08 socket with pins 1 and 8 unused.)
 FOOTSWITCH = "Backpack_Pedal:Footswitch_Smallfoot_v1"
 TINY_HEADER_DY, HEADER_DX, PITCH, PINS = 12.72, 0.225, 2.54, 6
-HEADER_Y = round(SWITCH_Y - TINY_HEADER_DY, 4)                                    # 133.03
+SMALLFOOT_Y = round(SWITCH_Y - 0.1, 4)    # just above the hole centre, inside the bushing's 0.2 mm play, for TRACE_LANE
+HEADER_Y = round(SMALLFOOT_Y - TINY_HEADER_DY, 4)                                 # 132.93
 HEADER_PAD = 1.7
 TINY_OUTLINE = ((-9.8, -14.72), (9.95, -14.72), (9.95, -0.02), (14.5, -0.02), (14.5, 8.53), (-9.8, 8.53))   # about B2
 TINY_BOX = (min(x for x, _y in TINY_OUTLINE), min(y for _x, y in TINY_OUTLINE),
@@ -55,9 +56,9 @@ def header_pin1(switch_x: float, pins: int = PINS) -> tuple:
     return (round(centre - PITCH * (pins - 1) / 2, 4), HEADER_Y)
 
 
-BOTTOM_Y = 135.0
+BOTTOM_Y = 135.1                                            # as Full125Template
 OUTLINE_BBOX = (81.05, 215.05, 42.95, BOTTOM_Y)             # xmin, xmax, ymin, ymax
-SIDE_END_Y = 134.0                                          # side edges stop here, 1 mm corner to the bottom
+SIDE_END_Y = 134.1                                          # side edges stop here, 1 mm corner to the bottom
 
 # Side C (the top wall) on L7's Tayda file: jacks Ø 12.8 at Y +38 (input) and -38 (output); the DC hole is a
 # rectangle Y -5..+5 (and side-C x -9.3..2.9, 12.2 mm tall). Drawn at their board x, centred on the top edge.
@@ -71,10 +72,20 @@ FOOTPRINTS = {
     "J102": (102.06824, 61.741142, 90, "F.Cu"),     # input jack, L7's J5
     "J103": (177.135, 62.0, 90, "F.Cu"),            # output jack, L7's J3
     "J104": (147.5, 53.6, 180, "F.Cu"),             # DC jack, L7's J4
-    "J101": (SWITCH_X[0], SWITCH_Y, 0, "F.Cu"),     # bypass footswitch on L7's bypass hole (Tayda Y -38)
+    "J101": (SWITCH_X[0], SMALLFOOT_Y, 0, "F.Cu"),  # bypass footswitch on L7's bypass hole (Tayda Y -38)
     "BP101": (151.05, 57.25, 0, "F.Cu"),            # J104 + (3.55, 3.65), as on BlueBlood and fx-Electro
     "D102": (SWITCH_X[0], LED_Y, 180, "B.Cu"),
 }
 LED_PAD1_DX = 1.27
-REMOVED = ("D101", "R101", "L101", "C101")
-CLEAR = {"tiny_pillar": 5.0, "courtyard_edge": 2.0, "pad_edge": 0.5, "led_header": 1.0, "led_toggle": 2.0}
+REMOVED = ("D101", "R101", "L101", "C101", "N101")          # the old on-board power filter and chassis spring
+
+# One 0.5 mm track fits between the Smallfoot pins and the bottom edge: 0.2 mm clearance, the track, 0.5 mm edge rule.
+TRACE, TRACE_CLEAR, EDGE_CLEAR = 0.5, 0.2, 0.5
+LANE_Y = round((HEADER_Y + HEADER_PAD / 2 + TRACE_CLEAR + BOTTOM_Y - EDGE_CLEAR) / 2, 4)        # its centre line
+
+BACKPACK = "Backpack_Pedal:Backpack_Power_v1_StandoffPin"
+# about P1, as on the footprint's F.Fab
+BACKPACK_OUTLINE = ((-19.5, 10.8), (-19.5, 28.2), (12.5, 28.2), (12.5, 10.7), (3.5, 10.7), (2.5, 9.7), (2.5, -11.1),
+                    (-9.5, -11.1), (-9.5, 9.8), (-10.5, 10.8))
+BACKPACK_A4, BACKPACK_PIN = (-7.0, 0.0), (-2.9, 13.4)
+CLEAR = {"tiny_pillar": 5.0, "courtyard_edge": 2.0, "led_header": 1.0, "led_toggle": 2.0}

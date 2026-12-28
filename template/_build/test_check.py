@@ -26,8 +26,8 @@ def test_guides_complete():
 
 def test_header_pin1():
     # util-TinyFootSwitch: header J4 centre 110.025, switch (B2) 109.8 -> the header sits 0.225 mm EAST of the switch
-    assert geometry.header_pin1(185.5) == pytest.approx((179.375, 133.03))
-    assert geometry.header_pin1(185.5, 8) == pytest.approx((176.835, 133.03))      # the plain sockets of older boards
+    assert geometry.header_pin1(185.5) == pytest.approx((179.375, 132.93))
+    assert geometry.header_pin1(185.5, 8) == pytest.approx((176.835, 132.93))      # the plain sockets of older boards
 
 
 def test_geometry_matches_the_footprint():
@@ -43,11 +43,30 @@ def test_geometry_matches_the_footprint():
     assert ends == set(geometry.TINY_OUTLINE)
 
 
+def test_a_half_mm_track_fits_under_the_smallfoot_pins():
+    top, low = geometry.LANE_Y - geometry.TRACE / 2, geometry.LANE_Y + geometry.TRACE / 2
+    assert top - (geometry.HEADER_Y + geometry.HEADER_PAD / 2) >= geometry.TRACE_CLEAR
+    assert geometry.BOTTOM_Y - low >= geometry.EDGE_CLEAR
+    assert abs(geometry.SMALLFOOT_Y - geometry.SWITCH_Y) <= 0.2
+
+
+def test_backpack_guide_matches_the_footprint():
+    import re
+    import kisch
+    name = geometry.BACKPACK.split(":")[1]
+    mod = (kisch.PEDAL_SYMS.parent / f"footprints/Backpack_Pedal.pretty/{name}.kicad_mod").read_text()
+    ends = {tuple(map(float, m)) for b in re.findall(r'\(fp_line.*?\n\t\)', mod, re.S) if '"F.Fab"' in b
+            for m in re.findall(r'\((?:start|end) ([-\d.]+) ([-\d.]+)\)', b)}
+    assert ends == set(geometry.BACKPACK_OUTLINE)
+    pads = {tuple(map(float, m)) for m in re.findall(r'\(pad "[^"]*" thru_hole \w+\s*\(at ([-\d.]+) ([-\d.]+)\)', mod)}
+    assert {(0.0, 0.0), geometry.BACKPACK_A4, geometry.BACKPACK_PIN} <= pads
+
+
 def test_clearances_numeric():
     flange_bottom = geometry.LED_Y + 2.9
     pad_top = geometry.HEADER_Y - geometry.HEADER_PAD / 2
     assert pad_top - flange_bottom >= 1.0
-    assert pad_top - flange_bottom == pytest.approx(1.13, abs=0.01)
+    assert pad_top - flange_bottom == pytest.approx(1.03, abs=0.01)
     assert (geometry.SWITCH_Y - geometry.SW_COURTYARD_Y) - geometry.BOTTOM_Y >= 2.0
 
 
@@ -104,13 +123,12 @@ def test_pillar_ignores_enclosure_outline(tmp_path):
 def test_sheets_bp101(tmp_path):
     from check_full1590xx import _netlist_pins
     from gen_full1590xx import build_sheets
-    uuid = build_sheets(tmp_path)
+    build_sheets(tmp_path)
     proj = tmp_path / "fx-Full1590XX"
     pins = _netlist_pins(proj)
     assert pins[("BP101", "P1")] == "+9V"
     assert pins[("BP101", "P4")] == "+9VA"
-    assert not {ref for ref, _ in pins} & {"D101", "R101", "L101", "C101"}
-    assert f'(uuid "{uuid}")' in (proj / "board_setup.kicad_sch").read_text()
+    assert not {ref for ref, _ in pins} & set(geometry.REMOVED)
     assert '(property "Backpack" "TYPE?"' in (proj / "board_setup.kicad_sch").read_text()
     assert '(title "1590XX Full Board Setup")' in (proj / "fx-Full1590XX.kicad_sch").read_text()
 
@@ -128,8 +146,8 @@ def test_board_stage_passes_check(tmp_path):
     # the fleet's outline audit must find nothing left to heal (fx-L7's top edge has a collinear pair)
     import subprocess
     from gen_full1590xx import FLEET, PROJECT, build_board, build_sheets
-    uuid = build_sheets(tmp_path)
-    assert build_board(tmp_path, uuid) == []
+    build_sheets(tmp_path)
+    assert build_board(tmp_path) == []
     pcb = (tmp_path / PROJECT / f"{PROJECT}.kicad_pcb").read_text()
     assert '(title "1590XX Full Board Setup")' in pcb
     assert '(property "Backpack" "TYPE?"' in pcb and '(fp_text user "${Backpack}"' in pcb
