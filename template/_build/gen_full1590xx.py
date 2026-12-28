@@ -2,7 +2,7 @@
 """Build Full1590XXTemplate's source project (fx-Full1590XX) in a scratch dir.
 
 Stages:
-  sheets  clone Full125Template, upgrade the sheets to KiCad 10, swap the on-board power filter for the BP101
+  sheets  clone Full125Template (as of FULL125_REV), upgrade the sheets to KiCad 10, swap the on-board power filter for the BP101
           power-backpack connector (fx-BlueBlood's edit) and title the root sheet.
   board   rewrite the board with fx-L7's 1590XX mechanics (board_full1590xx.py, under KiCad's python), heal the
           outline with the fleet's fixer, then run check_full1590xx.py (needs --bp101-uuid from a sheets run).
@@ -29,7 +29,10 @@ import kisch  # noqa: E402
 KICAD_CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 KICAD_PYTHON = "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3"
 # (pcbgen.KICAD_PYTHON's value: pcbgen itself imports pcbnew, which this stdlib script cannot)
-FULL125 = TEMPLATES / "Full125Template"
+# Full125Template as it was before 2026-12-27, when it took BP101 and lost its on-board power filter and bottom ears.
+# This build edits that older template, so it reads it from git rather than from the working tree.
+FULL125_REV = "f6561a1"
+FULL125_PATH = "template/Full125Template"
 FLEET = TEMPLATES / "_fleet"
 PROJECT = "fx-Full1590XX"
 ROOT_UUID = "51dd7ff8-5817-4680-be8c-9c82067deaa5"                  # Full125's root sheet
@@ -280,14 +283,24 @@ def _run(cmd, cwd=None):
     return r.stdout
 
 
+def full125_source(scratch: Path) -> Path:
+    """Extract Full125Template at FULL125_REV into scratch; return its folder."""
+    out = scratch / "full125-source"
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    tar = subprocess.run(["git", "archive", FULL125_REV, FULL125_PATH], cwd=TEMPLATES.parent, capture_output=True, check=True)
+    subprocess.run(["tar", "-x", "-C", str(out)], input=tar.stdout, check=True)
+    return out / FULL125_PATH
+
+
 def build_sheets(scratch: Path) -> str:
-    """Clone Full125Template into scratch/fx-Full1590XX, upgrade and edit its sheets; return BP101's symbol uuid."""
+    """Clone the older Full125Template (FULL125_REV) into scratch/fx-Full1590XX, upgrade and edit its sheets; return BP101's symbol uuid."""
     scratch = Path(scratch)
     proj = scratch / PROJECT
     if proj.exists():
         shutil.rmtree(proj)
     scratch.mkdir(parents=True, exist_ok=True)
-    _run(["uv", "run", "pedal-fleet", "clone", PROJECT, "--from", str(FULL125), "--dest", str(proj),
+    _run(["uv", "run", "pedal-fleet", "clone", PROJECT, "--from", str(full125_source(scratch)), "--dest", str(proj),
           "--no-git", "--no-process-check"], cwd=FLEET)
     root, setup = proj / f"{PROJECT}.kicad_sch", proj / "board_setup.kicad_sch"
     for sheet in (root, setup):
